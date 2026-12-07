@@ -1,0 +1,95 @@
+{
+  "athleteEmail": "athlete@carbon.test",
+  "title": "Hybrid Base — Block 1",
+  "goal": "Build strength and engine for a first HYROX",
+  "delivery": "online",
+  "startDate": "2026-11-23",
+  "weeks": 2,
+  "status": "active",
+  "notes": "Warm up 10 min before every session. Leave 1–2 reps in the tank on strength sets.",
+  "workouts": [
+    {
+      "week": 1, "day": 1, "title": "Lower Strength + Engine", "estMinutes": 60,
+      "blocks": [
+        { "title": "Strength", "type": "strength", "format": "Every 2:30 × 5",
+          "items": [ { "movement": "Back Squat", "category": "Squat", "sets": 5, "reps": "5", "loadType": "percent_1rm", "loadValue": 75, "restSec": 150 } ] },
+        { "title": "Accessory", "type": "accessory", "format": "3 supersets",
+          "items": [
+            { "movement": "Romanian Deadlift", "category": "Hinge", "sets": 3, "reps": "10", "loadType": "rpe", "loadValue": 7 },
+            { "movement": "Walking Lunge", "category": "Squat", "sets": 3, "reps": "20", "scale": "Bodyweight" }
+          ] },
+        { "title": "Engine", "type": "conditioning", "format": "4 rounds for time", "timeCapMin": 20, "scoreType": "time",
+          "items": [
+            { "movement": "Run", "category": "Engine", "reps": "400m" },
+            { "movement": "Wall Ball", "category": "Engine", "reps": "20", "loadType": "kg", "loadValue": 9, "scale": "6 kg ball" }
+          ] }
+      ]
+    },
+    {
+      "week": 1, "day": 3, "title": "Upper Strength + Core", "estMinutes": 55,
+      "blocks": [
+        { "title": "Strength", "type": "strength",
+          "items": [
+            { "movement": "Strict Press", "category": "Press", "sets": 4, "reps": "6", "loadType": "rpe", "loadValue": 7 },
+            { "movement": "Pull-up", "category": "Pull", "sets": 4, "reps": "6-8", "scale": "Banded or ring rows" }
+          ] },
+        { "title": "Core", "type": "core", "format": "3 rounds",
+          "items": [
+            { "movement": "Plank", "category": "Core", "reps": "45s" },
+            { "movement": "Hollow Rock", "category": "Core", "reps": "15" }
+          ] }
+      ]
+    },
+    {
+      "week": 1, "day": 5, "title": "HYROX Stations", "estMinutes": 60,
+      "blocks": [
+        { "title": "Compromised running", "type": "conditioning", "format": "3 rounds for time", "scoreType": "time",
+          "items": [
+            { "movement": "Run", "reps": "1000m" },
+            { "movement": "Sled Push", "category": "Engine", "reps": "25m", "loadType": "kg", "loadValue": 100 },
+            { "movement": "Burpee Broad Jump", "category": "Engine", "reps": "20m" }
+          ] },
+        { "title": "Carry", "type": "accessory",
+          "items": [ { "movement": "Farmer Carry", "category": "Carry", "sets": 4, "reps": "50m", "loadType": "kg", "loadValue": 24 } ] }
+      ]
+    },
+    {
+      "week": 2, "day": 1, "title": "Lower Strength + Engine", "estMinutes": 60,
+      "blocks": [
+        { "title": "Strength", "type": "strength", "format": "Every 2:30 × 5",
+          "items": [ { "movement": "Back Squat", "sets": 5, "reps": "5", "loadType": "percent_1rm", "loadValue": 78, "restSec": 150 } ] },
+        { "title": "Engine", "type": "conditioning", "format": "AMRAP 16", "scoreType": "rounds_reps",
+          "items": [
+            { "movement": "Run", "reps": "400m" },
+            { "movement": "Wall Ball", "reps": "25", "loadType": "kg", "loadValue": 9 },
+            { "movement": "Sandbag Lunge", "category": "Squat", "reps": "20", "loadType": "kg", "loadValue": 20 }
+          ] }
+      ]
+    },
+    {
+      "week": 2, "day": 3, "title": "Upper Strength + Core", "estMinutes": 55,
+      "blocks": [
+        { "title": "Strength", "type": "strength",
+          "items": [
+            { "movement": "Strict Press", "sets": 4, "reps": "5", "loadType": "rpe", "loadValue": 8 },
+            { "movement": "Pull-up", "sets": 4, "reps": "8", "scale": "Banded or ring rows" }
+          ] },
+        { "title": "Core", "type": "core", "format": "3 rounds",
+          "items": [ { "movement": "Plank", "reps": "60s" }, { "movement": "Hollow Rock", "reps": "20" } ] }
+      ]
+    },
+    {
+      "week": 2, "day": 5, "title": "Deadlift + Stations", "estMinutes": 60,
+      "blocks": [
+        { "title": "Strength", "type": "strength",
+          "items": [ { "movement": "Deadlift", "category": "Hinge", "sets": 5, "reps": "3", "loadType": "percent_1rm", "loadValue": 80 } ] },
+        { "title": "Stations", "type": "conditioning", "format": "For time", "timeCapMin": 18, "scoreType": "time",
+          "items": [
+            { "movement": "Sled Pull", "category": "Engine", "reps": "50m", "loadType": "kg", "loadValue": 80 },
+            { "movement": "Burpee Broad Jump", "reps": "40m" },
+            { "movement": "Farmer Carry", "reps": "100m", "loadType": "kg", "loadValue": 24 }
+          ] }
+      ]
+    }
+  ]
+}
