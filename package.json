@@ -19,7 +19,8 @@
     "push-program:prod": "ENV_FILE=.env.production.local tsx scripts/push-program.ts",
     "export-program": "tsx scripts/export-program.ts",
     "load-movements": "tsx scripts/load-movements.ts",
-    "import-program": "tsx scripts/import-program.ts"
+    "import-program": "tsx scripts/import-program.ts",
+    "create-api-key": "tsx scripts/create-api-key.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
