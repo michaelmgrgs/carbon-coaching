@@ -18,7 +18,8 @@
     "db:migrate:prod": "ENV_FILE=.env.production.local drizzle-kit migrate",
     "push-program:prod": "ENV_FILE=.env.production.local tsx scripts/push-program.ts",
     "export-program": "tsx scripts/export-program.ts",
-    "load-movements": "tsx scripts/load-movements.ts"
+    "load-movements": "tsx scripts/load-movements.ts",
+    "import-program": "tsx scripts/import-program.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
