@@ -7,7 +7,7 @@
 import { config } from "dotenv";
 import { readFileSync } from "node:fs";
 
-config({ path: ".env.local" });
+config({ path: process.env.ENV_FILE ?? ".env.local" });
 
 async function main() {
   const file = process.argv.slice(2).find((a) => !a.startsWith("--"));

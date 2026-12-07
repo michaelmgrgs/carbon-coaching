@@ -103,9 +103,14 @@ async function AthleteDetail({ params }: { params: Promise<{ id: string }> }) {
           <h2 className="mb-3 font-semibold">Profile</h2>
           <ActionForm action={updateAthleteAction}>
             <input type="hidden" name="id" value={user.id} />
-            <Field label="Full name">
-              <Input name="name" defaultValue={user.name} required />
-            </Field>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Field label="Full name">
+                <Input name="name" defaultValue={user.name} required />
+              </Field>
+              <Field label="Email (used to sign in)">
+                <Input name="email" type="email" defaultValue={user.email} required />
+              </Field>
+            </div>
             <AthleteProfileFields d={profile ?? {}} />
           </ActionForm>
         </Card>

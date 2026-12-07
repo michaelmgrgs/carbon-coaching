@@ -13,7 +13,10 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx scripts/seed.ts",
-    "push-program": "tsx scripts/push-program.ts"
+    "push-program": "tsx scripts/push-program.ts",
+    "set-coach-login": "tsx scripts/set-coach-login.ts",
+    "db:migrate:prod": "ENV_FILE=.env.production.local drizzle-kit migrate",
+    "push-program:prod": "ENV_FILE=.env.production.local tsx scripts/push-program.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

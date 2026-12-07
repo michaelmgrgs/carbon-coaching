@@ -8,7 +8,8 @@ import { formatDay } from "@/lib/dates";
 import { formatPrescription } from "@/lib/format";
 import { getProgramTree } from "@/lib/services/programs";
 import { ActionForm, ConfirmButton } from "@/components/action-form";
-import { Card, DemoLink, Field, Input, PageTitle, Pill, Select, Skeleton, Textarea } from "@/components/ui";
+import { Card, DemoLink, Field, Input, PageTitle, Pill, Select, Skeleton, Textarea, cx } from "@/components/ui";
+import { BlockFields, DAY_NAMES, ItemFields, WorkoutFields } from "./fields";
 import {
   addBlockAction,
   addItemAction,
@@ -18,6 +19,10 @@ import {
   deleteProgramAction,
   deleteWorkoutAction,
   duplicateWeekAction,
+  moveAction,
+  updateBlockAction,
+  updateItemAction,
+  updateWorkoutAction,
   setProgramStatusAction,
   updateProgramAction,
 } from "../../actions";
@@ -29,18 +34,6 @@ export default function ProgramBuilderPage({ params }: PageProps<"/coach/program
     </Suspense>
   );
 }
-
-const BLOCK_TYPES = ["strength", "conditioning", "skill", "accessory", "core", "warmup", "cooldown"];
-const SCORE_TYPES: [string, string][] = [
-  ["none", "No score"],
-  ["time", "Time"],
-  ["rounds_reps", "Rounds + reps"],
-  ["reps", "Reps"],
-  ["load", "Load"],
-  ["distance", "Distance"],
-  ["calories", "Calories"],
-];
-const DAY_NAMES = ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6", "Day 7"];
 
 async function Builder({ params }: { params: Promise<{ id: string }> }) {
   await requireCoach();
@@ -152,6 +145,7 @@ async function Builder({ params }: { params: Promise<{ id: string }> }) {
 
       {weeks.map((week) => {
         const list = workouts.filter((w) => w.week === week);
+        const takenDays = list.map((w) => w.day);
         return (
           <section key={week} className="space-y-3">
             <h2 className="text-lg font-semibold">
@@ -160,43 +154,68 @@ async function Builder({ params }: { params: Promise<{ id: string }> }) {
             {list.map((w) => (
               <Card key={w.id} className="space-y-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <div className="font-semibold">{w.title}</div>
                     <div className="text-xs text-muted">
                       {DAY_NAMES[w.day - 1]} · {formatDay(w.date)}
                       {w.estMinutes && ` · ~${w.estMinutes} min`}
                     </div>
-                    {w.notes && <p className="mt-1 text-sm text-muted">{w.notes}</p>}
+                    {w.notes && <p className="mt-1 whitespace-pre-line text-sm text-muted">{w.notes}</p>}
                   </div>
                   <ConfirmButton action={deleteWorkoutAction} fields={{ id: w.id }} label="Delete" variant="ghost" confirm={`Delete "${w.title}"?`} />
                 </div>
+                <EditPanel label="Edit workout">
+                  <ActionForm action={updateWorkoutAction} submitLabel="Save workout">
+                    <input type="hidden" name="id" value={w.id} />
+                    <WorkoutFields w={w} takenDays={takenDays} />
+                  </ActionForm>
+                </EditPanel>
 
-                {w.blocks.map((b) => (
+                {w.blocks.map((b, bi) => (
                   <div key={b.id} className="rounded-xl border border-line bg-bg p-3">
                     <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <span className="font-semibold text-brand">{b.label}.</span>{" "}
                         <span className="font-medium">{b.title}</span>
                         <span className="ml-2 text-xs text-muted">
-                          {[b.format, b.timeCapMin && `cap ${b.timeCapMin} min`, b.scoreType !== "none" && `score: ${b.scoreType.replace("_", " + ")}`]
+                          {[b.type, b.format, b.timeCapMin && `cap ${b.timeCapMin} min`, b.scoreType !== "none" && `score: ${b.scoreType.replace("_", " + ")}`]
                             .filter(Boolean)
                             .join(" · ")}
                         </span>
                         {b.notes && <p className="mt-1 text-xs text-muted">{b.notes}</p>}
                       </div>
-                      <ConfirmButton action={deleteBlockAction} fields={{ id: b.id }} label="✕" variant="ghost" confirm={`Delete block "${b.title}"?`} />
+                      <div className="flex items-center">
+                        <MoveButtons kind="block" id={b.id} first={bi === 0} last={bi === w.blocks.length - 1} />
+                        <ConfirmButton action={deleteBlockAction} fields={{ id: b.id }} label="✕" variant="ghost" confirm={`Delete block "${b.title}" and its exercises?`} />
+                      </div>
                     </div>
-                    <ul className="mt-2 space-y-1.5">
-                      {b.items.map((it) => (
-                        <li key={it.id} className="flex flex-wrap items-center gap-2 text-sm">
-                          <span className="font-medium">{it.movement.name}</span>
-                          <span className="text-muted">{formatPrescription(it)}</span>
-                          {it.scale && <span className="text-xs text-muted">(scale: {it.scale})</span>}
-                          {it.notes && <span className="text-xs text-muted">· {it.notes}</span>}
-                          <DemoLink url={it.movement.videoUrl} />
-                          <span className="ml-auto">
-                            <ConfirmButton action={deleteItemAction} fields={{ id: it.id }} label="✕" variant="ghost" />
-                          </span>
+                    <EditPanel label="Edit block">
+                      <ActionForm action={updateBlockAction} submitLabel="Save block">
+                        <input type="hidden" name="id" value={b.id} />
+                        <BlockFields b={b} />
+                      </ActionForm>
+                    </EditPanel>
+
+                    <ul className="mt-2 divide-y divide-line/60">
+                      {b.items.map((it, ii) => (
+                        <li key={it.id} className="py-1.5">
+                          <div className="flex flex-wrap items-center gap-2 text-sm">
+                            <span className="font-medium">{it.movement.name}</span>
+                            <span className="text-muted">{formatPrescription(it)}</span>
+                            {it.scale && <span className="text-xs text-muted">(scale: {it.scale})</span>}
+                            {it.notes && <span className="text-xs text-muted">· {it.notes}</span>}
+                            <DemoLink url={it.movement.videoUrl} />
+                            <span className="ml-auto flex items-center">
+                              <MoveButtons kind="item" id={it.id} first={ii === 0} last={ii === b.items.length - 1} />
+                              <ConfirmButton action={deleteItemAction} fields={{ id: it.id }} label="✕" variant="ghost" confirm={`Remove ${it.movement.name}?`} />
+                            </span>
+                          </div>
+                          <EditPanel label="Edit" small>
+                            <ActionForm action={updateItemAction} submitLabel="Save exercise">
+                              <input type="hidden" name="id" value={it.id} />
+                              <ItemFields it={it} />
+                            </ActionForm>
+                          </EditPanel>
                         </li>
                       ))}
                     </ul>
@@ -204,30 +223,7 @@ async function Builder({ params }: { params: Promise<{ id: string }> }) {
                       <summary className="cursor-pointer text-xs text-brand">+ Add exercise</summary>
                       <ActionForm action={addItemAction} submitLabel="Add exercise" resetOnSuccess className="mt-2">
                         <input type="hidden" name="blockId" value={b.id} />
-                        <Field label="Movement" hint="Pick from the library or type a new one">
-                          <Input name="movement" list="movement-list" required />
-                        </Field>
-                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                          <Field label="Sets"><Input name="sets" type="number" min={1} /></Field>
-                          <Field label="Reps"><Input name="reps" placeholder="5 / 8-10 / 400m" /></Field>
-                          <Field label="Load type">
-                            <Select name="loadType" defaultValue="none">
-                              <option value="none">—</option>
-                              <option value="kg">kg</option>
-                              <option value="percent_1rm">% 1RM</option>
-                              <option value="rpe">RPE</option>
-                              <option value="bodyweight">Bodyweight</option>
-                            </Select>
-                          </Field>
-                          <Field label="Load"><Input name="loadValue" type="number" step="0.5" /></Field>
-                        </div>
-                        <Field label="Demo video link (optional)" hint="Saved to the movement library, so it shows everywhere this exercise is used">
-                          <Input name="videoUrl" type="url" placeholder="https://youtu.be/…" />
-                        </Field>
-                        <div className="grid grid-cols-2 gap-2">
-                          <Field label="Scale option"><Input name="scale" /></Field>
-                          <Field label="Notes"><Input name="notes" /></Field>
-                        </div>
+                        <ItemFields />
                       </ActionForm>
                     </details>
                   </div>
@@ -237,18 +233,7 @@ async function Builder({ params }: { params: Promise<{ id: string }> }) {
                   <summary className="cursor-pointer text-sm text-brand">+ Add block</summary>
                   <ActionForm action={addBlockAction} submitLabel="Add block" resetOnSuccess className="mt-2">
                     <input type="hidden" name="workoutId" value={w.id} />
-                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                      <Field label="Title" className="col-span-2"><Input name="title" placeholder="Strength" required /></Field>
-                      <Field label="Type">
-                        <Select name="type">{BLOCK_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}</Select>
-                      </Field>
-                      <Field label="Score">
-                        <Select name="scoreType">{SCORE_TYPES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select>
-                      </Field>
-                      <Field label="Format" className="col-span-2"><Input name="format" placeholder="EMOM 12 / AMRAP 15 / 5 RFT" /></Field>
-                      <Field label="Time cap (min)"><Input name="timeCapMin" type="number" min={1} /></Field>
-                    </div>
-                    <Field label="Notes"><Textarea name="notes" /></Field>
+                    <BlockFields />
                   </ActionForm>
                 </details>
               </Card>
@@ -260,20 +245,7 @@ async function Builder({ params }: { params: Promise<{ id: string }> }) {
                 <ActionForm action={addWorkoutAction} submitLabel="Add workout" resetOnSuccess className="mt-3">
                   <input type="hidden" name="programId" value={program.id} />
                   <input type="hidden" name="week" value={week} />
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                    <Field label="Day">
-                      <Select name="day">
-                        {DAY_NAMES.map((d, i) =>
-                          list.some((w) => w.day === i + 1) ? null : (
-                            <option key={i} value={i + 1}>{d}</option>
-                          ),
-                        )}
-                      </Select>
-                    </Field>
-                    <Field label="Title" className="col-span-2"><Input name="title" placeholder="Lower body strength" required /></Field>
-                    <Field label="Minutes"><Input name="estMinutes" type="number" min={5} /></Field>
-                  </div>
-                  <Field label="Notes"><Textarea name="notes" /></Field>
+                  <WorkoutFields takenDays={takenDays} />
                 </ActionForm>
               </details>
             )}
@@ -281,5 +253,26 @@ async function Builder({ params }: { params: Promise<{ id: string }> }) {
         );
       })}
     </div>
+  );
+}
+
+function EditPanel({ label, small, children }: { label: string; small?: boolean; children: React.ReactNode }) {
+  return (
+    <details className="group">
+      <summary className={cx("cursor-pointer list-none text-muted hover:text-ink", small ? "text-[11px]" : "text-xs")}>
+        <span className="group-open:hidden">✎ {label}</span>
+        <span className="hidden group-open:inline">✕ Close</span>
+      </summary>
+      <div className="mt-2 rounded-xl border border-line bg-surface p-3">{children}</div>
+    </details>
+  );
+}
+
+function MoveButtons({ kind, id, first, last }: { kind: "block" | "item"; id: string; first: boolean; last: boolean }) {
+  return (
+    <>
+      {!first && <ConfirmButton action={moveAction} fields={{ kind, id, dir: "up" }} label="↑" variant="ghost" />}
+      {!last && <ConfirmButton action={moveAction} fields={{ kind, id, dir: "down" }} label="↓" variant="ghost" />}
+    </>
   );
 }

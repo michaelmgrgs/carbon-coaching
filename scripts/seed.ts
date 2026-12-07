@@ -4,7 +4,7 @@
  * Run: npm run db:seed   (safe to re-run: skips what already exists)
  */
 import { config } from "dotenv";
-config({ path: ".env.local" });
+config({ path: process.env.ENV_FILE ?? ".env.local" });
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { eq } from "drizzle-orm";
@@ -23,6 +23,9 @@ const MOVEMENTS: [string, string][] = [
 ];
 
 async function main() {
+  if (!/localhost|127\.0\.0\.1/.test(process.env.DATABASE_URL ?? "")) {
+    throw new Error("Seed only runs on a local database: it creates test accounts and demo data.");
+  }
   const { db, schema } = await import("../src/db");
   const { hashPassword, generateApiKey } = await import("../src/lib/auth");
   const { ensureMovements, importProgram } = await import("../src/lib/services/programs");

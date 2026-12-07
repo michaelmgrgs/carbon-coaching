@@ -1,0 +1,2158 @@
+{
+  "athleteEmail": "jostina@carbon.test",
+  "title": "Tone & Glutes — Block 1",
+  "goal": "Tone up with a glute focus, build the habit at an easy pace",
+  "delivery": "online",
+  "startDate": "2026-12-13",
+  "weeks": 4,
+  "status": "draft",
+  "notes": "Welcome Jostina! 4 sessions a week: Legs, Push, rest, Pull, Legs, then 2 rest days. Each session is about 1 hour: warm-up, 3–4 strength blocks, a short (≤7 min) conditioning piece and abs. Log your weights every time — your next block is built from them. Tap ▶ Demo on any exercise to see how it's done.",
+  "workouts": [
+    {
+      "week": 1,
+      "day": 1,
+      "title": "Legs & Glutes A",
+      "estMinutes": 58,
+      "notes": "Week 1 — learn the moves. Pick weights that feel easy-moderate (RPE 6 = 4 reps left in the tank).\n\nWarm-up (8 min, easy): 3 min easy row or bike, then 2 rounds of 10 glute bridges, 10 band pull-aparts, 8 bodyweight reverse lunges (each leg), 5 inchworms. Rest 60–90 s between strength sets; stay smooth, never rushed.",
+      "blocks": [
+        {
+          "title": "Hip Thrust",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Hip Thrust",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Hip+Thrust+exercise+form+tutorial",
+              "category": "Hinge",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 6,
+              "restSec": 75,
+              "notes": "Dumbbell on the hips, upper back on the bench. Pause 1 s at the top, ribs down."
+            }
+          ],
+          "format": "3 sets",
+          "notes": "Main glute lift of the week."
+        },
+        {
+          "title": "Squat + Glute Med",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Goblet Squat",
+              "videoUrl": "https://www.youtube.com/results?search_query=Goblet+Squat+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 6,
+              "restSec": 60,
+              "notes": "Squat to a box/bench, chest tall. (No front squats.)"
+            },
+            {
+              "movement": "Banded Lateral Walk",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Lateral+Walk+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "12 each way",
+              "notes": "Band above knees, stay low."
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Lunge + Kickback",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Reverse Lunge",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Reverse+Lunge+exercise+form+tutorial",
+              "category": "Squat",
+              "sets": 2,
+              "reps": "10 each leg",
+              "loadType": "rpe",
+              "loadValue": 6,
+              "notes": "Step back, front knee over mid-foot."
+            },
+            {
+              "movement": "Banded Glute Kickback",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Glute+Kickback+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 2,
+              "reps": "15 each leg",
+              "notes": "Slow, squeeze at the top."
+            }
+          ],
+          "format": "Superset × 2"
+        },
+        {
+          "title": "Glute Finisher",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Banded Glute Bridge",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Glute+Bridge+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 2,
+              "reps": "20",
+              "notes": "Band above knees, push knees out."
+            }
+          ],
+          "format": "2 sets"
+        },
+        {
+          "title": "Mini Conditioning",
+          "type": "conditioning",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Assault Bike",
+              "videoUrl": "https://www.youtube.com/results?search_query=Assault+Bike+exercise+form+tutorial",
+              "category": "Engine",
+              "reps": "10 cal"
+            },
+            {
+              "movement": "Kettlebell Swing",
+              "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell+Swing+exercise+form+tutorial",
+              "reps": "12",
+              "scale": "Kettlebell deadlift",
+              "notes": "Light bell, hip snap, arms relaxed."
+            }
+          ],
+          "format": "EMOM 6 — odd minutes bike, even minutes swings",
+          "timeCapMin": 6,
+          "notes": "Steady pace, not a sprint. Rest whatever is left of each minute."
+        },
+        {
+          "title": "Abs",
+          "type": "core",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dead Bug",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dead+Bug+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "10 each side"
+            },
+            {
+              "movement": "Side Plank",
+              "videoUrl": "https://www.youtube.com/results?search_query=Side+Plank+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "20s each side",
+              "scale": "Knees down"
+            }
+          ],
+          "format": "2 rounds"
+        }
+      ]
+    },
+    {
+      "week": 1,
+      "day": 2,
+      "title": "Push — Chest, Shoulders, Triceps",
+      "estMinutes": 55,
+      "notes": "Week 1 — learn the moves. Pick weights that feel easy-moderate (RPE 6 = 4 reps left in the tank).\n\nWarm-up (8 min, easy): 3 min easy row or bike, then 2 rounds of 10 glute bridges, 10 band pull-aparts, 8 bodyweight reverse lunges (each leg), 5 inchworms. Rest 60–90 s between strength sets; stay smooth, never rushed.",
+      "blocks": [
+        {
+          "title": "Chest Press",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Bench Press",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Bench+Press+exercise+form+tutorial",
+              "category": "Press",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 6,
+              "restSec": 75,
+              "notes": "Control 2 s down, press up."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Shoulders",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Shoulder Press",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Shoulder+Press+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 6,
+              "restSec": 60,
+              "notes": "Seated on a bench with back support."
+            },
+            {
+              "movement": "Lateral Raise",
+              "videoUrl": "https://www.youtube.com/results?search_query=Lateral+Raise+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "15",
+              "notes": "Light dumbbells, lead with elbows, no swinging."
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Push-up + Triceps",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Push-up",
+              "videoUrl": "https://www.youtube.com/results?search_query=Push-up+exercise+form+tutorial",
+              "sets": 2,
+              "reps": "8-10",
+              "scale": "Hands on a bench (incline)",
+              "notes": "Body in one straight line."
+            },
+            {
+              "movement": "Dumbbell Overhead Triceps Extension",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Overhead+Triceps+Extension+exercise+form+tutorial",
+              "category": "Press",
+              "sets": 2,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 6,
+              "notes": "Seated, elbows pointing forward."
+            }
+          ],
+          "format": "Superset × 2"
+        },
+        {
+          "title": "Mini Conditioning",
+          "type": "conditioning",
+          "scoreType": "rounds_reps",
+          "items": [
+            {
+              "movement": "Row",
+              "videoUrl": "https://www.youtube.com/results?search_query=Row+exercise+form+tutorial",
+              "reps": "12 cal"
+            },
+            {
+              "movement": "Wall Ball",
+              "videoUrl": "https://www.youtube.com/results?search_query=Wall+Ball+exercise+form+tutorial",
+              "reps": "10",
+              "loadType": "kg",
+              "loadValue": 4,
+              "scale": "Med ball squat-to-press with 2–3 kg",
+              "notes": "Squat to a box if needed."
+            }
+          ],
+          "format": "AMRAP 6",
+          "timeCapMin": 6,
+          "notes": "Easy-moderate pace you could talk at. Record rounds + reps."
+        },
+        {
+          "title": "Abs",
+          "type": "core",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Plank",
+              "videoUrl": "https://www.youtube.com/results?search_query=Plank+exercise+form+tutorial",
+              "reps": "30s"
+            },
+            {
+              "movement": "Russian Twist",
+              "videoUrl": "https://www.youtube.com/results?search_query=Russian+Twist+exercise+form+tutorial",
+              "reps": "20 total",
+              "notes": "Light med ball, feet on the floor."
+            },
+            {
+              "movement": "Reverse Crunch",
+              "videoUrl": "https://www.youtube.com/results?search_query=Reverse+Crunch+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "12"
+            }
+          ],
+          "format": "2 rounds"
+        }
+      ]
+    },
+    {
+      "week": 1,
+      "day": 4,
+      "title": "Pull — Back & Biceps",
+      "estMinutes": 58,
+      "notes": "Week 1 — learn the moves. Pick weights that feel easy-moderate (RPE 6 = 4 reps left in the tank).\n\nWarm-up (8 min, easy): 3 min easy row or bike, then 2 rounds of 10 glute bridges, 10 band pull-aparts, 8 bodyweight reverse lunges (each leg), 5 inchworms. Rest 60–90 s between strength sets; stay smooth, never rushed.",
+      "blocks": [
+        {
+          "title": "Row",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Chest-Supported Dumbbell Row",
+              "videoUrl": "https://www.youtube.com/results?search_query=Chest-Supported+Dumbbell+Row+exercise+form+tutorial",
+              "category": "Pull",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 6,
+              "restSec": 75,
+              "notes": "Lie face-down on an incline bench, squeeze shoulder blades."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Lats + Upper Back",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Banded Lat Pulldown",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Lat+Pulldown+exercise+form+tutorial",
+              "category": "Pull",
+              "sets": 3,
+              "reps": "15",
+              "notes": "Band anchored high, kneel, pull elbows to ribs."
+            },
+            {
+              "movement": "Band Pull-Apart",
+              "videoUrl": "https://www.youtube.com/results?search_query=Band+Pull-Apart+exercise+form+tutorial",
+              "category": "Pull",
+              "sets": 3,
+              "reps": "15"
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Single-Arm Row + Biceps",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Row",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Row+exercise+form+tutorial",
+              "sets": 2,
+              "reps": "10 each arm",
+              "loadType": "rpe",
+              "loadValue": 6,
+              "notes": "Hand and knee on the bench."
+            },
+            {
+              "movement": "Dumbbell Hammer Curl",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Hammer+Curl+exercise+form+tutorial",
+              "category": "Bodybuilding",
+              "sets": 2,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 6
+            }
+          ],
+          "format": "Superset × 2"
+        },
+        {
+          "title": "Posterior Chain",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Kettlebell Deadlift",
+              "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell+Deadlift+exercise+form+tutorial",
+              "category": "Hinge",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 6,
+              "notes": "Bell between the feet, push the floor away, squeeze glutes."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Mini Conditioning",
+          "type": "conditioning",
+          "scoreType": "distance",
+          "items": [
+            {
+              "movement": "Assault Runner",
+              "videoUrl": "https://www.youtube.com/results?search_query=Assault+Runner+exercise+form+tutorial",
+              "category": "Engine",
+              "reps": "30s push / 30s walk"
+            }
+          ],
+          "format": "6 rounds (6 min)",
+          "timeCapMin": 6,
+          "notes": "Push at a pace you could hold for 2 min. Record total distance."
+        },
+        {
+          "title": "Abs",
+          "type": "core",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Bird Dog",
+              "videoUrl": "https://www.youtube.com/results?search_query=Bird+Dog+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "10 each side"
+            },
+            {
+              "movement": "Hollow Hold",
+              "videoUrl": "https://www.youtube.com/results?search_query=Hollow+Hold+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "20s",
+              "scale": "Knees tucked"
+            }
+          ],
+          "format": "2 rounds"
+        }
+      ]
+    },
+    {
+      "week": 1,
+      "day": 5,
+      "title": "Legs & Glutes B",
+      "estMinutes": 58,
+      "notes": "Week 1 — learn the moves. Pick weights that feel easy-moderate (RPE 6 = 4 reps left in the tank).\n\nWarm-up (8 min, easy): 3 min easy row or bike, then 2 rounds of 10 glute bridges, 10 band pull-aparts, 8 bodyweight reverse lunges (each leg), 5 inchworms. Rest 60–90 s between strength sets; stay smooth, never rushed.",
+      "blocks": [
+        {
+          "title": "Hinge",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Romanian Deadlift",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Romanian+Deadlift+exercise+form+tutorial",
+              "category": "Hinge",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 6,
+              "restSec": 75,
+              "notes": "Push hips back until you feel the hamstrings, then squeeze glutes to stand."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Step-up + Single-Leg Bridge",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Box Step-up",
+              "videoUrl": "https://www.youtube.com/results?search_query=Box+Step-up+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "10 each leg",
+              "loadType": "rpe",
+              "loadValue": 6,
+              "notes": "Dumbbells in hands, drive through the heel on the box."
+            },
+            {
+              "movement": "Single-Leg Glute Bridge",
+              "videoUrl": "https://www.youtube.com/results?search_query=Single-Leg+Glute+Bridge+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "12 each leg"
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Sumo Squat + Clamshell",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Kettlebell Sumo Squat",
+              "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell+Sumo+Squat+exercise+form+tutorial",
+              "category": "Squat",
+              "sets": 2,
+              "reps": "15",
+              "loadType": "rpe",
+              "loadValue": 6,
+              "notes": "Wide stance, toes out, knees track toes."
+            },
+            {
+              "movement": "Banded Clamshell",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Clamshell+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 2,
+              "reps": "20 each side"
+            }
+          ],
+          "format": "Superset × 2"
+        },
+        {
+          "title": "Glute Finisher",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Frog Pump",
+              "videoUrl": "https://www.youtube.com/results?search_query=Frog+Pump+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 2,
+              "reps": "25",
+              "notes": "Soles together, short fast squeezes."
+            }
+          ],
+          "format": "2 sets"
+        },
+        {
+          "title": "Mini Conditioning",
+          "type": "conditioning",
+          "scoreType": "rounds_reps",
+          "items": [
+            {
+              "movement": "Kettlebell Swing",
+              "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell+Swing+exercise+form+tutorial",
+              "reps": "10",
+              "scale": "Kettlebell deadlift"
+            },
+            {
+              "movement": "Assault Bike",
+              "videoUrl": "https://www.youtube.com/results?search_query=Assault+Bike+exercise+form+tutorial",
+              "reps": "8 cal"
+            }
+          ],
+          "format": "AMRAP 7",
+          "timeCapMin": 7,
+          "notes": "Smooth and steady. Record rounds + reps."
+        },
+        {
+          "title": "Abs",
+          "type": "core",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Plank Shoulder Tap",
+              "videoUrl": "https://www.youtube.com/results?search_query=Plank+Shoulder+Tap+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "16 total",
+              "scale": "From the knees"
+            },
+            {
+              "movement": "Bicycle Crunch",
+              "videoUrl": "https://www.youtube.com/results?search_query=Bicycle+Crunch+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "20 total"
+            }
+          ],
+          "format": "2 rounds"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "day": 1,
+      "title": "Legs & Glutes A",
+      "estMinutes": 58,
+      "notes": "Week 2 — same moves, a little heavier (RPE 7 = 3 reps left). Note your weights.\n\nWarm-up (8 min, easy): 3 min easy row or bike, then 2 rounds of 10 glute bridges, 10 band pull-aparts, 8 bodyweight reverse lunges (each leg), 5 inchworms. Rest 60–90 s between strength sets; stay smooth, never rushed.",
+      "blocks": [
+        {
+          "title": "Hip Thrust",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Hip Thrust",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Hip+Thrust+exercise+form+tutorial",
+              "category": "Hinge",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "restSec": 75,
+              "notes": "Dumbbell on the hips, upper back on the bench. Pause 1 s at the top, ribs down."
+            }
+          ],
+          "format": "3 sets",
+          "notes": "Main glute lift of the week."
+        },
+        {
+          "title": "Squat + Glute Med",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Goblet Squat",
+              "videoUrl": "https://www.youtube.com/results?search_query=Goblet+Squat+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "restSec": 60,
+              "notes": "Squat to a box/bench, chest tall. (No front squats.)"
+            },
+            {
+              "movement": "Banded Lateral Walk",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Lateral+Walk+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "12 each way",
+              "notes": "Band above knees, stay low."
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Lunge + Kickback",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Reverse Lunge",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Reverse+Lunge+exercise+form+tutorial",
+              "category": "Squat",
+              "sets": 3,
+              "reps": "10 each leg",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "notes": "Step back, front knee over mid-foot."
+            },
+            {
+              "movement": "Banded Glute Kickback",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Glute+Kickback+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "15 each leg",
+              "notes": "Slow, squeeze at the top."
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Glute Finisher",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Banded Glute Bridge",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Glute+Bridge+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "20",
+              "notes": "Band above knees, push knees out."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Mini Conditioning",
+          "type": "conditioning",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Assault Bike",
+              "videoUrl": "https://www.youtube.com/results?search_query=Assault+Bike+exercise+form+tutorial",
+              "category": "Engine",
+              "reps": "10 cal"
+            },
+            {
+              "movement": "Kettlebell Swing",
+              "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell+Swing+exercise+form+tutorial",
+              "reps": "12",
+              "scale": "Kettlebell deadlift",
+              "notes": "Light bell, hip snap, arms relaxed."
+            }
+          ],
+          "format": "EMOM 6 — odd minutes bike, even minutes swings",
+          "timeCapMin": 6,
+          "notes": "Steady pace, not a sprint. Rest whatever is left of each minute."
+        },
+        {
+          "title": "Abs",
+          "type": "core",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dead Bug",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dead+Bug+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "10 each side"
+            },
+            {
+              "movement": "Side Plank",
+              "videoUrl": "https://www.youtube.com/results?search_query=Side+Plank+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "20s each side",
+              "scale": "Knees down"
+            }
+          ],
+          "format": "2 rounds"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "day": 2,
+      "title": "Push — Chest, Shoulders, Triceps",
+      "estMinutes": 55,
+      "notes": "Week 2 — same moves, a little heavier (RPE 7 = 3 reps left). Note your weights.\n\nWarm-up (8 min, easy): 3 min easy row or bike, then 2 rounds of 10 glute bridges, 10 band pull-aparts, 8 bodyweight reverse lunges (each leg), 5 inchworms. Rest 60–90 s between strength sets; stay smooth, never rushed.",
+      "blocks": [
+        {
+          "title": "Chest Press",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Bench Press",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Bench+Press+exercise+form+tutorial",
+              "category": "Press",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "restSec": 75,
+              "notes": "Control 2 s down, press up."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Shoulders",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Shoulder Press",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Shoulder+Press+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "restSec": 60,
+              "notes": "Seated on a bench with back support."
+            },
+            {
+              "movement": "Lateral Raise",
+              "videoUrl": "https://www.youtube.com/results?search_query=Lateral+Raise+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "15",
+              "notes": "Light dumbbells, lead with elbows, no swinging."
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Push-up + Triceps",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Push-up",
+              "videoUrl": "https://www.youtube.com/results?search_query=Push-up+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "8-10",
+              "scale": "Hands on a bench (incline)",
+              "notes": "Body in one straight line."
+            },
+            {
+              "movement": "Dumbbell Overhead Triceps Extension",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Overhead+Triceps+Extension+exercise+form+tutorial",
+              "category": "Press",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "notes": "Seated, elbows pointing forward."
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Mini Conditioning",
+          "type": "conditioning",
+          "scoreType": "rounds_reps",
+          "items": [
+            {
+              "movement": "Row",
+              "videoUrl": "https://www.youtube.com/results?search_query=Row+exercise+form+tutorial",
+              "reps": "12 cal"
+            },
+            {
+              "movement": "Wall Ball",
+              "videoUrl": "https://www.youtube.com/results?search_query=Wall+Ball+exercise+form+tutorial",
+              "reps": "10",
+              "loadType": "kg",
+              "loadValue": 4,
+              "scale": "Med ball squat-to-press with 2–3 kg",
+              "notes": "Squat to a box if needed."
+            }
+          ],
+          "format": "AMRAP 6",
+          "timeCapMin": 6,
+          "notes": "Easy-moderate pace you could talk at. Record rounds + reps."
+        },
+        {
+          "title": "Abs",
+          "type": "core",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Plank",
+              "videoUrl": "https://www.youtube.com/results?search_query=Plank+exercise+form+tutorial",
+              "reps": "30s"
+            },
+            {
+              "movement": "Russian Twist",
+              "videoUrl": "https://www.youtube.com/results?search_query=Russian+Twist+exercise+form+tutorial",
+              "reps": "20 total",
+              "notes": "Light med ball, feet on the floor."
+            },
+            {
+              "movement": "Reverse Crunch",
+              "videoUrl": "https://www.youtube.com/results?search_query=Reverse+Crunch+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "12"
+            }
+          ],
+          "format": "2 rounds"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "day": 4,
+      "title": "Pull — Back & Biceps",
+      "estMinutes": 58,
+      "notes": "Week 2 — same moves, a little heavier (RPE 7 = 3 reps left). Note your weights.\n\nWarm-up (8 min, easy): 3 min easy row or bike, then 2 rounds of 10 glute bridges, 10 band pull-aparts, 8 bodyweight reverse lunges (each leg), 5 inchworms. Rest 60–90 s between strength sets; stay smooth, never rushed.",
+      "blocks": [
+        {
+          "title": "Row",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Chest-Supported Dumbbell Row",
+              "videoUrl": "https://www.youtube.com/results?search_query=Chest-Supported+Dumbbell+Row+exercise+form+tutorial",
+              "category": "Pull",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "restSec": 75,
+              "notes": "Lie face-down on an incline bench, squeeze shoulder blades."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Lats + Upper Back",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Banded Lat Pulldown",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Lat+Pulldown+exercise+form+tutorial",
+              "category": "Pull",
+              "sets": 3,
+              "reps": "15",
+              "notes": "Band anchored high, kneel, pull elbows to ribs."
+            },
+            {
+              "movement": "Band Pull-Apart",
+              "videoUrl": "https://www.youtube.com/results?search_query=Band+Pull-Apart+exercise+form+tutorial",
+              "category": "Pull",
+              "sets": 3,
+              "reps": "15"
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Single-Arm Row + Biceps",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Row",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Row+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "10 each arm",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "notes": "Hand and knee on the bench."
+            },
+            {
+              "movement": "Dumbbell Hammer Curl",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Hammer+Curl+exercise+form+tutorial",
+              "category": "Bodybuilding",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 7
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Posterior Chain",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Kettlebell Deadlift",
+              "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell+Deadlift+exercise+form+tutorial",
+              "category": "Hinge",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "notes": "Bell between the feet, push the floor away, squeeze glutes."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Mini Conditioning",
+          "type": "conditioning",
+          "scoreType": "distance",
+          "items": [
+            {
+              "movement": "Assault Runner",
+              "videoUrl": "https://www.youtube.com/results?search_query=Assault+Runner+exercise+form+tutorial",
+              "category": "Engine",
+              "reps": "30s push / 30s walk"
+            }
+          ],
+          "format": "6 rounds (6 min)",
+          "timeCapMin": 6,
+          "notes": "Push at a pace you could hold for 2 min. Record total distance."
+        },
+        {
+          "title": "Abs",
+          "type": "core",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Bird Dog",
+              "videoUrl": "https://www.youtube.com/results?search_query=Bird+Dog+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "10 each side"
+            },
+            {
+              "movement": "Hollow Hold",
+              "videoUrl": "https://www.youtube.com/results?search_query=Hollow+Hold+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "20s",
+              "scale": "Knees tucked"
+            }
+          ],
+          "format": "2 rounds"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "day": 5,
+      "title": "Legs & Glutes B",
+      "estMinutes": 58,
+      "notes": "Week 2 — same moves, a little heavier (RPE 7 = 3 reps left). Note your weights.\n\nWarm-up (8 min, easy): 3 min easy row or bike, then 2 rounds of 10 glute bridges, 10 band pull-aparts, 8 bodyweight reverse lunges (each leg), 5 inchworms. Rest 60–90 s between strength sets; stay smooth, never rushed.",
+      "blocks": [
+        {
+          "title": "Hinge",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Romanian Deadlift",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Romanian+Deadlift+exercise+form+tutorial",
+              "category": "Hinge",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "restSec": 75,
+              "notes": "Push hips back until you feel the hamstrings, then squeeze glutes to stand."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Step-up + Single-Leg Bridge",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Box Step-up",
+              "videoUrl": "https://www.youtube.com/results?search_query=Box+Step-up+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "10 each leg",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "notes": "Dumbbells in hands, drive through the heel on the box."
+            },
+            {
+              "movement": "Single-Leg Glute Bridge",
+              "videoUrl": "https://www.youtube.com/results?search_query=Single-Leg+Glute+Bridge+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "12 each leg"
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Sumo Squat + Clamshell",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Kettlebell Sumo Squat",
+              "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell+Sumo+Squat+exercise+form+tutorial",
+              "category": "Squat",
+              "sets": 3,
+              "reps": "15",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "notes": "Wide stance, toes out, knees track toes."
+            },
+            {
+              "movement": "Banded Clamshell",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Clamshell+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "20 each side"
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Glute Finisher",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Frog Pump",
+              "videoUrl": "https://www.youtube.com/results?search_query=Frog+Pump+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "25",
+              "notes": "Soles together, short fast squeezes."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Mini Conditioning",
+          "type": "conditioning",
+          "scoreType": "rounds_reps",
+          "items": [
+            {
+              "movement": "Kettlebell Swing",
+              "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell+Swing+exercise+form+tutorial",
+              "reps": "10",
+              "scale": "Kettlebell deadlift"
+            },
+            {
+              "movement": "Assault Bike",
+              "videoUrl": "https://www.youtube.com/results?search_query=Assault+Bike+exercise+form+tutorial",
+              "reps": "8 cal"
+            }
+          ],
+          "format": "AMRAP 7",
+          "timeCapMin": 7,
+          "notes": "Smooth and steady. Record rounds + reps."
+        },
+        {
+          "title": "Abs",
+          "type": "core",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Plank Shoulder Tap",
+              "videoUrl": "https://www.youtube.com/results?search_query=Plank+Shoulder+Tap+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "16 total",
+              "scale": "From the knees"
+            },
+            {
+              "movement": "Bicycle Crunch",
+              "videoUrl": "https://www.youtube.com/results?search_query=Bicycle+Crunch+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "20 total"
+            }
+          ],
+          "format": "2 rounds"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "day": 1,
+      "title": "Legs & Glutes A",
+      "estMinutes": 58,
+      "notes": "Week 3 — barbell week! Start the bar light and focus on form. Dumbbell work keeps building.\n\nWarm-up (8 min, easy): 3 min easy row or bike, then 2 rounds of 10 glute bridges, 10 band pull-aparts, 8 bodyweight reverse lunges (each leg), 5 inchworms. Rest 60–90 s between strength sets; stay smooth, never rushed.",
+      "blocks": [
+        {
+          "title": "Hip Thrust",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Barbell Hip Thrust",
+              "videoUrl": "https://www.youtube.com/results?search_query=Barbell+Hip+Thrust+exercise+form+tutorial",
+              "category": "Hinge",
+              "sets": 3,
+              "reps": "10",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "restSec": 90,
+              "scale": "Dumbbell hip thrust",
+              "notes": "Pad on the bar, shoulders on the bench, chin tucked. Squeeze glutes 1 s at the top."
+            }
+          ],
+          "format": "3 sets",
+          "notes": "Main glute lift of the week."
+        },
+        {
+          "title": "Squat + Glute Med",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Goblet Squat",
+              "videoUrl": "https://www.youtube.com/results?search_query=Goblet+Squat+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "restSec": 60,
+              "notes": "Squat to a box/bench, chest tall. (No front squats.)"
+            },
+            {
+              "movement": "Banded Lateral Walk",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Lateral+Walk+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "12 each way",
+              "notes": "Band above knees, stay low."
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Lunge + Kickback",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Reverse Lunge",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Reverse+Lunge+exercise+form+tutorial",
+              "category": "Squat",
+              "sets": 3,
+              "reps": "10 each leg",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "notes": "Step back, front knee over mid-foot."
+            },
+            {
+              "movement": "Banded Glute Kickback",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Glute+Kickback+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "15 each leg",
+              "notes": "Slow, squeeze at the top."
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Glute Finisher",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Banded Glute Bridge",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Glute+Bridge+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "25",
+              "notes": "Band above knees, push knees out."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Mini Conditioning",
+          "type": "conditioning",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Assault Bike",
+              "videoUrl": "https://www.youtube.com/results?search_query=Assault+Bike+exercise+form+tutorial",
+              "category": "Engine",
+              "reps": "12 cal"
+            },
+            {
+              "movement": "Kettlebell Swing",
+              "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell+Swing+exercise+form+tutorial",
+              "reps": "12",
+              "scale": "Kettlebell deadlift",
+              "notes": "Light bell, hip snap, arms relaxed."
+            }
+          ],
+          "format": "EMOM 6 — odd minutes bike, even minutes swings",
+          "timeCapMin": 6,
+          "notes": "Steady pace, not a sprint. Rest whatever is left of each minute."
+        },
+        {
+          "title": "Abs",
+          "type": "core",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dead Bug",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dead+Bug+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "10 each side"
+            },
+            {
+              "movement": "Side Plank",
+              "videoUrl": "https://www.youtube.com/results?search_query=Side+Plank+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "30s each side",
+              "scale": "Knees down"
+            }
+          ],
+          "format": "3 rounds"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "day": 2,
+      "title": "Push — Chest, Shoulders, Triceps",
+      "estMinutes": 55,
+      "notes": "Week 3 — barbell week! Start the bar light and focus on form. Dumbbell work keeps building.\n\nWarm-up (8 min, easy): 3 min easy row or bike, then 2 rounds of 10 glute bridges, 10 band pull-aparts, 8 bodyweight reverse lunges (each leg), 5 inchworms. Rest 60–90 s between strength sets; stay smooth, never rushed.",
+      "blocks": [
+        {
+          "title": "Chest Press",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Bench Press",
+              "videoUrl": "https://www.youtube.com/results?search_query=Bench+Press+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "10",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "restSec": 90,
+              "scale": "Dumbbell bench press",
+              "notes": "Start with the empty bar if needed. Feet planted, bar to mid-chest."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Shoulders",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Shoulder Press",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Shoulder+Press+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "restSec": 60,
+              "notes": "Seated on a bench with back support."
+            },
+            {
+              "movement": "Lateral Raise",
+              "videoUrl": "https://www.youtube.com/results?search_query=Lateral+Raise+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "15",
+              "notes": "Light dumbbells, lead with elbows, no swinging."
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Push-up + Triceps",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Push-up",
+              "videoUrl": "https://www.youtube.com/results?search_query=Push-up+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "8-10",
+              "scale": "Hands on a bench (incline)",
+              "notes": "Body in one straight line."
+            },
+            {
+              "movement": "Dumbbell Overhead Triceps Extension",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Overhead+Triceps+Extension+exercise+form+tutorial",
+              "category": "Press",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "notes": "Seated, elbows pointing forward."
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Mini Conditioning",
+          "type": "conditioning",
+          "scoreType": "rounds_reps",
+          "items": [
+            {
+              "movement": "Row",
+              "videoUrl": "https://www.youtube.com/results?search_query=Row+exercise+form+tutorial",
+              "reps": "12 cal"
+            },
+            {
+              "movement": "Wall Ball",
+              "videoUrl": "https://www.youtube.com/results?search_query=Wall+Ball+exercise+form+tutorial",
+              "reps": "10",
+              "loadType": "kg",
+              "loadValue": 4,
+              "scale": "Med ball squat-to-press with 2–3 kg",
+              "notes": "Squat to a box if needed."
+            }
+          ],
+          "format": "AMRAP 6",
+          "timeCapMin": 6,
+          "notes": "Easy-moderate pace you could talk at. Record rounds + reps."
+        },
+        {
+          "title": "Abs",
+          "type": "core",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Plank",
+              "videoUrl": "https://www.youtube.com/results?search_query=Plank+exercise+form+tutorial",
+              "reps": "40s"
+            },
+            {
+              "movement": "Russian Twist",
+              "videoUrl": "https://www.youtube.com/results?search_query=Russian+Twist+exercise+form+tutorial",
+              "reps": "20 total",
+              "notes": "Light med ball, feet on the floor."
+            },
+            {
+              "movement": "Reverse Crunch",
+              "videoUrl": "https://www.youtube.com/results?search_query=Reverse+Crunch+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "12"
+            }
+          ],
+          "format": "3 rounds"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "day": 4,
+      "title": "Pull — Back & Biceps",
+      "estMinutes": 58,
+      "notes": "Week 3 — barbell week! Start the bar light and focus on form. Dumbbell work keeps building.\n\nWarm-up (8 min, easy): 3 min easy row or bike, then 2 rounds of 10 glute bridges, 10 band pull-aparts, 8 bodyweight reverse lunges (each leg), 5 inchworms. Rest 60–90 s between strength sets; stay smooth, never rushed.",
+      "blocks": [
+        {
+          "title": "Row",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Barbell Row",
+              "videoUrl": "https://www.youtube.com/results?search_query=Barbell+Row+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "10",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "restSec": 90,
+              "scale": "Chest-supported dumbbell row",
+              "notes": "Hinge to ~45°, pull to the belly button. Light bar."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Lats + Upper Back",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Banded Lat Pulldown",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Lat+Pulldown+exercise+form+tutorial",
+              "category": "Pull",
+              "sets": 3,
+              "reps": "15",
+              "notes": "Band anchored high, kneel, pull elbows to ribs."
+            },
+            {
+              "movement": "Band Pull-Apart",
+              "videoUrl": "https://www.youtube.com/results?search_query=Band+Pull-Apart+exercise+form+tutorial",
+              "category": "Pull",
+              "sets": 3,
+              "reps": "15"
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Single-Arm Row + Biceps",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Row",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Row+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "10 each arm",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "notes": "Hand and knee on the bench."
+            },
+            {
+              "movement": "Dumbbell Hammer Curl",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Hammer+Curl+exercise+form+tutorial",
+              "category": "Bodybuilding",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 7
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Posterior Chain",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Kettlebell Deadlift",
+              "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell+Deadlift+exercise+form+tutorial",
+              "category": "Hinge",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "notes": "Bell between the feet, push the floor away, squeeze glutes."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Mini Conditioning",
+          "type": "conditioning",
+          "scoreType": "distance",
+          "items": [
+            {
+              "movement": "Assault Runner",
+              "videoUrl": "https://www.youtube.com/results?search_query=Assault+Runner+exercise+form+tutorial",
+              "category": "Engine",
+              "reps": "30s push / 30s walk"
+            }
+          ],
+          "format": "6 rounds (6 min)",
+          "timeCapMin": 6,
+          "notes": "Push at a pace you could hold for 2 min. Record total distance."
+        },
+        {
+          "title": "Abs",
+          "type": "core",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Bird Dog",
+              "videoUrl": "https://www.youtube.com/results?search_query=Bird+Dog+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "10 each side"
+            },
+            {
+              "movement": "Hollow Hold",
+              "videoUrl": "https://www.youtube.com/results?search_query=Hollow+Hold+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "25s",
+              "scale": "Knees tucked"
+            }
+          ],
+          "format": "3 rounds"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "day": 5,
+      "title": "Legs & Glutes B",
+      "estMinutes": 58,
+      "notes": "Week 3 — barbell week! Start the bar light and focus on form. Dumbbell work keeps building.\n\nWarm-up (8 min, easy): 3 min easy row or bike, then 2 rounds of 10 glute bridges, 10 band pull-aparts, 8 bodyweight reverse lunges (each leg), 5 inchworms. Rest 60–90 s between strength sets; stay smooth, never rushed.",
+      "blocks": [
+        {
+          "title": "Hinge",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Romanian Deadlift",
+              "videoUrl": "https://www.youtube.com/results?search_query=Romanian+Deadlift+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "10",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "restSec": 90,
+              "scale": "Dumbbell Romanian deadlift",
+              "notes": "Light bar. Push hips back, soft knees, bar close to legs."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Step-up + Single-Leg Bridge",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Box Step-up",
+              "videoUrl": "https://www.youtube.com/results?search_query=Box+Step-up+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "10 each leg",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "notes": "Dumbbells in hands, drive through the heel on the box."
+            },
+            {
+              "movement": "Single-Leg Glute Bridge",
+              "videoUrl": "https://www.youtube.com/results?search_query=Single-Leg+Glute+Bridge+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "12 each leg"
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Sumo Squat + Clamshell",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Kettlebell Sumo Squat",
+              "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell+Sumo+Squat+exercise+form+tutorial",
+              "category": "Squat",
+              "sets": 3,
+              "reps": "15",
+              "loadType": "rpe",
+              "loadValue": 7,
+              "notes": "Wide stance, toes out, knees track toes."
+            },
+            {
+              "movement": "Banded Clamshell",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Clamshell+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "20 each side"
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Glute Finisher",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Frog Pump",
+              "videoUrl": "https://www.youtube.com/results?search_query=Frog+Pump+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "30",
+              "notes": "Soles together, short fast squeezes."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Mini Conditioning",
+          "type": "conditioning",
+          "scoreType": "rounds_reps",
+          "items": [
+            {
+              "movement": "Kettlebell Swing",
+              "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell+Swing+exercise+form+tutorial",
+              "reps": "10",
+              "scale": "Kettlebell deadlift"
+            },
+            {
+              "movement": "Assault Bike",
+              "videoUrl": "https://www.youtube.com/results?search_query=Assault+Bike+exercise+form+tutorial",
+              "reps": "8 cal"
+            }
+          ],
+          "format": "AMRAP 7",
+          "timeCapMin": 7,
+          "notes": "Smooth and steady. Record rounds + reps."
+        },
+        {
+          "title": "Abs",
+          "type": "core",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Plank Shoulder Tap",
+              "videoUrl": "https://www.youtube.com/results?search_query=Plank+Shoulder+Tap+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "16 total",
+              "scale": "From the knees"
+            },
+            {
+              "movement": "Bicycle Crunch",
+              "videoUrl": "https://www.youtube.com/results?search_query=Bicycle+Crunch+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "20 total"
+            }
+          ],
+          "format": "3 rounds"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "day": 1,
+      "title": "Legs & Glutes A",
+      "estMinutes": 58,
+      "notes": "Week 4 — strongest week of the block (RPE 8 = 2 reps left). Beat your week 2 numbers.\n\nWarm-up (8 min, easy): 3 min easy row or bike, then 2 rounds of 10 glute bridges, 10 band pull-aparts, 8 bodyweight reverse lunges (each leg), 5 inchworms. Rest 60–90 s between strength sets; stay smooth, never rushed.",
+      "blocks": [
+        {
+          "title": "Hip Thrust",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Barbell Hip Thrust",
+              "videoUrl": "https://www.youtube.com/results?search_query=Barbell+Hip+Thrust+exercise+form+tutorial",
+              "category": "Hinge",
+              "sets": 4,
+              "reps": "10",
+              "loadType": "rpe",
+              "loadValue": 8,
+              "restSec": 90,
+              "scale": "Dumbbell hip thrust",
+              "notes": "Pad on the bar, shoulders on the bench, chin tucked. Squeeze glutes 1 s at the top."
+            }
+          ],
+          "format": "4 sets",
+          "notes": "Main glute lift of the week."
+        },
+        {
+          "title": "Squat + Glute Med",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Goblet Squat",
+              "videoUrl": "https://www.youtube.com/results?search_query=Goblet+Squat+exercise+form+tutorial",
+              "sets": 4,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 8,
+              "restSec": 60,
+              "notes": "Squat to a box/bench, chest tall. (No front squats.)"
+            },
+            {
+              "movement": "Banded Lateral Walk",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Lateral+Walk+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 4,
+              "reps": "12 each way",
+              "notes": "Band above knees, stay low."
+            }
+          ],
+          "format": "Superset × 4"
+        },
+        {
+          "title": "Lunge + Kickback",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Reverse Lunge",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Reverse+Lunge+exercise+form+tutorial",
+              "category": "Squat",
+              "sets": 3,
+              "reps": "10 each leg",
+              "loadType": "rpe",
+              "loadValue": 8,
+              "notes": "Step back, front knee over mid-foot."
+            },
+            {
+              "movement": "Banded Glute Kickback",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Glute+Kickback+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "15 each leg",
+              "notes": "Slow, squeeze at the top."
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Glute Finisher",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Banded Glute Bridge",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Glute+Bridge+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "25",
+              "notes": "Band above knees, push knees out."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Mini Conditioning",
+          "type": "conditioning",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Assault Bike",
+              "videoUrl": "https://www.youtube.com/results?search_query=Assault+Bike+exercise+form+tutorial",
+              "category": "Engine",
+              "reps": "12 cal"
+            },
+            {
+              "movement": "Kettlebell Swing",
+              "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell+Swing+exercise+form+tutorial",
+              "reps": "12",
+              "scale": "Kettlebell deadlift",
+              "notes": "Light bell, hip snap, arms relaxed."
+            }
+          ],
+          "format": "EMOM 6 — odd minutes bike, even minutes swings",
+          "timeCapMin": 6,
+          "notes": "Steady pace, not a sprint. Rest whatever is left of each minute."
+        },
+        {
+          "title": "Abs",
+          "type": "core",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dead Bug",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dead+Bug+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "10 each side"
+            },
+            {
+              "movement": "Side Plank",
+              "videoUrl": "https://www.youtube.com/results?search_query=Side+Plank+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "30s each side",
+              "scale": "Knees down"
+            }
+          ],
+          "format": "3 rounds"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "day": 2,
+      "title": "Push — Chest, Shoulders, Triceps",
+      "estMinutes": 55,
+      "notes": "Week 4 — strongest week of the block (RPE 8 = 2 reps left). Beat your week 2 numbers.\n\nWarm-up (8 min, easy): 3 min easy row or bike, then 2 rounds of 10 glute bridges, 10 band pull-aparts, 8 bodyweight reverse lunges (each leg), 5 inchworms. Rest 60–90 s between strength sets; stay smooth, never rushed.",
+      "blocks": [
+        {
+          "title": "Chest Press",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Bench Press",
+              "videoUrl": "https://www.youtube.com/results?search_query=Bench+Press+exercise+form+tutorial",
+              "sets": 4,
+              "reps": "10",
+              "loadType": "rpe",
+              "loadValue": 8,
+              "restSec": 90,
+              "scale": "Dumbbell bench press",
+              "notes": "Start with the empty bar if needed. Feet planted, bar to mid-chest."
+            }
+          ],
+          "format": "4 sets"
+        },
+        {
+          "title": "Shoulders",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Shoulder Press",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Shoulder+Press+exercise+form+tutorial",
+              "sets": 4,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 8,
+              "restSec": 60,
+              "notes": "Seated on a bench with back support."
+            },
+            {
+              "movement": "Lateral Raise",
+              "videoUrl": "https://www.youtube.com/results?search_query=Lateral+Raise+exercise+form+tutorial",
+              "sets": 4,
+              "reps": "15",
+              "notes": "Light dumbbells, lead with elbows, no swinging."
+            }
+          ],
+          "format": "Superset × 4"
+        },
+        {
+          "title": "Push-up + Triceps",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Push-up",
+              "videoUrl": "https://www.youtube.com/results?search_query=Push-up+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "8-10",
+              "scale": "Hands on a bench (incline)",
+              "notes": "Body in one straight line."
+            },
+            {
+              "movement": "Dumbbell Overhead Triceps Extension",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Overhead+Triceps+Extension+exercise+form+tutorial",
+              "category": "Press",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 8,
+              "notes": "Seated, elbows pointing forward."
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Mini Conditioning",
+          "type": "conditioning",
+          "scoreType": "rounds_reps",
+          "items": [
+            {
+              "movement": "Row",
+              "videoUrl": "https://www.youtube.com/results?search_query=Row+exercise+form+tutorial",
+              "reps": "12 cal"
+            },
+            {
+              "movement": "Wall Ball",
+              "videoUrl": "https://www.youtube.com/results?search_query=Wall+Ball+exercise+form+tutorial",
+              "reps": "10",
+              "loadType": "kg",
+              "loadValue": 4,
+              "scale": "Med ball squat-to-press with 2–3 kg",
+              "notes": "Squat to a box if needed."
+            }
+          ],
+          "format": "AMRAP 6",
+          "timeCapMin": 6,
+          "notes": "Easy-moderate pace you could talk at. Record rounds + reps."
+        },
+        {
+          "title": "Abs",
+          "type": "core",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Plank",
+              "videoUrl": "https://www.youtube.com/results?search_query=Plank+exercise+form+tutorial",
+              "reps": "40s"
+            },
+            {
+              "movement": "Russian Twist",
+              "videoUrl": "https://www.youtube.com/results?search_query=Russian+Twist+exercise+form+tutorial",
+              "reps": "20 total",
+              "notes": "Light med ball, feet on the floor."
+            },
+            {
+              "movement": "Reverse Crunch",
+              "videoUrl": "https://www.youtube.com/results?search_query=Reverse+Crunch+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "12"
+            }
+          ],
+          "format": "3 rounds"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "day": 4,
+      "title": "Pull — Back & Biceps",
+      "estMinutes": 58,
+      "notes": "Week 4 — strongest week of the block (RPE 8 = 2 reps left). Beat your week 2 numbers.\n\nWarm-up (8 min, easy): 3 min easy row or bike, then 2 rounds of 10 glute bridges, 10 band pull-aparts, 8 bodyweight reverse lunges (each leg), 5 inchworms. Rest 60–90 s between strength sets; stay smooth, never rushed.",
+      "blocks": [
+        {
+          "title": "Row",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Barbell Row",
+              "videoUrl": "https://www.youtube.com/results?search_query=Barbell+Row+exercise+form+tutorial",
+              "sets": 4,
+              "reps": "10",
+              "loadType": "rpe",
+              "loadValue": 8,
+              "restSec": 90,
+              "scale": "Chest-supported dumbbell row",
+              "notes": "Hinge to ~45°, pull to the belly button. Light bar."
+            }
+          ],
+          "format": "4 sets"
+        },
+        {
+          "title": "Lats + Upper Back",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Banded Lat Pulldown",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Lat+Pulldown+exercise+form+tutorial",
+              "category": "Pull",
+              "sets": 4,
+              "reps": "15",
+              "notes": "Band anchored high, kneel, pull elbows to ribs."
+            },
+            {
+              "movement": "Band Pull-Apart",
+              "videoUrl": "https://www.youtube.com/results?search_query=Band+Pull-Apart+exercise+form+tutorial",
+              "category": "Pull",
+              "sets": 4,
+              "reps": "15"
+            }
+          ],
+          "format": "Superset × 4"
+        },
+        {
+          "title": "Single-Arm Row + Biceps",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Dumbbell Row",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Row+exercise+form+tutorial",
+              "sets": 3,
+              "reps": "10 each arm",
+              "loadType": "rpe",
+              "loadValue": 8,
+              "notes": "Hand and knee on the bench."
+            },
+            {
+              "movement": "Dumbbell Hammer Curl",
+              "videoUrl": "https://www.youtube.com/results?search_query=Dumbbell+Hammer+Curl+exercise+form+tutorial",
+              "category": "Bodybuilding",
+              "sets": 3,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 8
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Posterior Chain",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Kettlebell Deadlift",
+              "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell+Deadlift+exercise+form+tutorial",
+              "category": "Hinge",
+              "sets": 4,
+              "reps": "12",
+              "loadType": "rpe",
+              "loadValue": 8,
+              "notes": "Bell between the feet, push the floor away, squeeze glutes."
+            }
+          ],
+          "format": "4 sets"
+        },
+        {
+          "title": "Mini Conditioning",
+          "type": "conditioning",
+          "scoreType": "distance",
+          "items": [
+            {
+              "movement": "Assault Runner",
+              "videoUrl": "https://www.youtube.com/results?search_query=Assault+Runner+exercise+form+tutorial",
+              "category": "Engine",
+              "reps": "30s push / 30s walk"
+            }
+          ],
+          "format": "6 rounds (6 min)",
+          "timeCapMin": 6,
+          "notes": "Push at a pace you could hold for 2 min. Record total distance."
+        },
+        {
+          "title": "Abs",
+          "type": "core",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Bird Dog",
+              "videoUrl": "https://www.youtube.com/results?search_query=Bird+Dog+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "10 each side"
+            },
+            {
+              "movement": "Hollow Hold",
+              "videoUrl": "https://www.youtube.com/results?search_query=Hollow+Hold+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "25s",
+              "scale": "Knees tucked"
+            }
+          ],
+          "format": "3 rounds"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "day": 5,
+      "title": "Legs & Glutes B",
+      "estMinutes": 58,
+      "notes": "Week 4 — strongest week of the block (RPE 8 = 2 reps left). Beat your week 2 numbers.\n\nWarm-up (8 min, easy): 3 min easy row or bike, then 2 rounds of 10 glute bridges, 10 band pull-aparts, 8 bodyweight reverse lunges (each leg), 5 inchworms. Rest 60–90 s between strength sets; stay smooth, never rushed.",
+      "blocks": [
+        {
+          "title": "Hinge",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Romanian Deadlift",
+              "videoUrl": "https://www.youtube.com/results?search_query=Romanian+Deadlift+exercise+form+tutorial",
+              "sets": 4,
+              "reps": "10",
+              "loadType": "rpe",
+              "loadValue": 8,
+              "restSec": 90,
+              "scale": "Dumbbell Romanian deadlift",
+              "notes": "Light bar. Push hips back, soft knees, bar close to legs."
+            }
+          ],
+          "format": "4 sets"
+        },
+        {
+          "title": "Step-up + Single-Leg Bridge",
+          "type": "strength",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Box Step-up",
+              "videoUrl": "https://www.youtube.com/results?search_query=Box+Step-up+exercise+form+tutorial",
+              "sets": 4,
+              "reps": "10 each leg",
+              "loadType": "rpe",
+              "loadValue": 8,
+              "notes": "Dumbbells in hands, drive through the heel on the box."
+            },
+            {
+              "movement": "Single-Leg Glute Bridge",
+              "videoUrl": "https://www.youtube.com/results?search_query=Single-Leg+Glute+Bridge+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 4,
+              "reps": "12 each leg"
+            }
+          ],
+          "format": "Superset × 4"
+        },
+        {
+          "title": "Sumo Squat + Clamshell",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Kettlebell Sumo Squat",
+              "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell+Sumo+Squat+exercise+form+tutorial",
+              "category": "Squat",
+              "sets": 3,
+              "reps": "15",
+              "loadType": "rpe",
+              "loadValue": 8,
+              "notes": "Wide stance, toes out, knees track toes."
+            },
+            {
+              "movement": "Banded Clamshell",
+              "videoUrl": "https://www.youtube.com/results?search_query=Banded+Clamshell+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "20 each side"
+            }
+          ],
+          "format": "Superset × 3"
+        },
+        {
+          "title": "Glute Finisher",
+          "type": "accessory",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Frog Pump",
+              "videoUrl": "https://www.youtube.com/results?search_query=Frog+Pump+exercise+form+tutorial",
+              "category": "Glutes",
+              "sets": 3,
+              "reps": "30",
+              "notes": "Soles together, short fast squeezes."
+            }
+          ],
+          "format": "3 sets"
+        },
+        {
+          "title": "Mini Conditioning",
+          "type": "conditioning",
+          "scoreType": "rounds_reps",
+          "items": [
+            {
+              "movement": "Kettlebell Swing",
+              "videoUrl": "https://www.youtube.com/results?search_query=Kettlebell+Swing+exercise+form+tutorial",
+              "reps": "10",
+              "scale": "Kettlebell deadlift"
+            },
+            {
+              "movement": "Assault Bike",
+              "videoUrl": "https://www.youtube.com/results?search_query=Assault+Bike+exercise+form+tutorial",
+              "reps": "8 cal"
+            }
+          ],
+          "format": "AMRAP 7",
+          "timeCapMin": 7,
+          "notes": "Smooth and steady. Record rounds + reps."
+        },
+        {
+          "title": "Abs",
+          "type": "core",
+          "scoreType": "none",
+          "items": [
+            {
+              "movement": "Plank Shoulder Tap",
+              "videoUrl": "https://www.youtube.com/results?search_query=Plank+Shoulder+Tap+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "16 total",
+              "scale": "From the knees"
+            },
+            {
+              "movement": "Bicycle Crunch",
+              "videoUrl": "https://www.youtube.com/results?search_query=Bicycle+Crunch+exercise+form+tutorial",
+              "category": "Core",
+              "reps": "20 total"
+            }
+          ],
+          "format": "3 rounds"
+        }
+      ]
+    }
+  ]
+}

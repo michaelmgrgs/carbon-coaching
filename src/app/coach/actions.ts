@@ -65,8 +65,15 @@ export async function updateAthleteAction(_: ActionState, f: FormData): Promise<
   await requireCoach();
   const id = str(f, "id");
   const name = str(f, "name");
+  const email = str(f, "email").toLowerCase();
   if (!name) return { error: "Name is required." };
-  await db.update(schema.users).set({ name }).where(and(eq(schema.users.id, id), eq(schema.users.role, "athlete")));
+  if (!/^\S+@\S+\.\S+$/.test(email)) return { error: "Enter a valid email." };
+  const taken = await db.query.users.findFirst({ where: eq(schema.users.email, email) });
+  if (taken && taken.id !== id) return { error: "Another account already uses that email." };
+  await db
+    .update(schema.users)
+    .set({ name, email })
+    .where(and(eq(schema.users.id, id), eq(schema.users.role, "athlete")));
   const profile = {
     goal: optStr(f, "goal"),
     delivery: (str(f, "delivery") === "onground" ? "onground" : "online") as "online" | "onground",
@@ -199,66 +206,189 @@ export async function deleteWorkoutAction(f: FormData) {
 export async function addBlockAction(_: ActionState, f: FormData): Promise<ActionState> {
   await requireCoach();
   const workoutId = str(f, "workoutId");
-  const title = str(f, "title");
-  if (!title) return { error: "Block title is required." };
+  const values = readBlockForm(f);
+  if (!values) return { error: "Block title is required." };
   const [{ pos }] = await db
     .select({ pos: max(schema.workoutBlocks.position) })
     .from(schema.workoutBlocks)
     .where(eq(schema.workoutBlocks.workoutId, workoutId));
   const position = (pos ?? -1) + 1;
-  await db.insert(schema.workoutBlocks).values({
-    workoutId,
-    position,
-    label: optStr(f, "label") ?? String.fromCharCode(65 + position),
-    title,
-    type: (str(f, "type") || "strength") as schema.WorkoutBlock["type"],
-    format: optStr(f, "format"),
-    timeCapMin: optInt(f, "timeCapMin"),
-    scoreType: (str(f, "scoreType") || "none") as schema.WorkoutBlock["scoreType"],
-    notes: optStr(f, "notes"),
-  });
+  await db
+    .insert(schema.workoutBlocks)
+    .values({ workoutId, position, ...values, label: values.label ?? String.fromCharCode(65 + position) });
   refreshAll();
   return { ok: "Block added." };
 }
 
 export async function deleteBlockAction(f: FormData) {
   await requireCoach();
-  await db.delete(schema.workoutBlocks).where(eq(schema.workoutBlocks.id, str(f, "id")));
+  const [deleted] = await db
+    .delete(schema.workoutBlocks)
+    .where(eq(schema.workoutBlocks.id, str(f, "id")))
+    .returning({ workoutId: schema.workoutBlocks.workoutId });
+  if (deleted) await relabelBlocks(deleted.workoutId);
   refreshAll();
 }
 
-export async function addItemAction(_: ActionState, f: FormData): Promise<ActionState> {
-  await requireCoach();
-  const blockId = str(f, "blockId");
+/** Read the exercise fields shared by "add" and "edit"; resolves (or creates) the movement. */
+async function readItemForm(f: FormData) {
   const movementName = str(f, "movement");
-  if (!movementName) return { error: "Pick or type a movement." };
+  if (!movementName) return { error: "Pick or type a movement." } as const;
   const videoUrl = optStr(f, "videoUrl");
-  if (videoUrl && !/^https?:\/\//.test(videoUrl)) return { error: "Demo link must start with http:// or https://" };
+  if (videoUrl && !/^https?:\/\//.test(videoUrl)) return { error: "Demo link must start with http:// or https://" } as const;
   const movements = await ensureMovements(db, [{ name: movementName, videoUrl: videoUrl ?? undefined }]);
   const movement = movements.get(slugify(movementName))!;
   // A link typed here replaces the library's link for this movement.
   if (videoUrl && movement.videoUrl !== videoUrl) {
     await db.update(schema.movements).set({ videoUrl }).where(eq(schema.movements.id, movement.id));
   }
+  return {
+    values: {
+      movementId: movement.id,
+      sets: optInt(f, "sets"),
+      reps: optStr(f, "reps"),
+      loadType: (str(f, "loadType") || "none") as schema.BlockItem["loadType"],
+      loadValue: optNum(f, "loadValue"),
+      restSec: optInt(f, "restSec"),
+      tempo: optStr(f, "tempo"),
+      scale: optStr(f, "scale"),
+      notes: optStr(f, "notes"),
+    },
+  } as const;
+}
+
+export async function addItemAction(_: ActionState, f: FormData): Promise<ActionState> {
+  await requireCoach();
+  const blockId = str(f, "blockId");
+  const parsed = await readItemForm(f);
+  if ("error" in parsed) return { error: parsed.error };
   const [{ pos }] = await db
     .select({ pos: max(schema.blockItems.position) })
     .from(schema.blockItems)
     .where(eq(schema.blockItems.blockId, blockId));
-  await db.insert(schema.blockItems).values({
-    blockId,
-    position: (pos ?? -1) + 1,
-    movementId: movement.id,
-    sets: optInt(f, "sets"),
-    reps: optStr(f, "reps"),
-    loadType: (str(f, "loadType") || "none") as schema.BlockItem["loadType"],
-    loadValue: optNum(f, "loadValue"),
-    restSec: optInt(f, "restSec"),
-    tempo: optStr(f, "tempo"),
-    scale: optStr(f, "scale"),
-    notes: optStr(f, "notes"),
-  });
+  await db.insert(schema.blockItems).values({ blockId, position: (pos ?? -1) + 1, ...parsed.values });
   refreshAll();
   return { ok: "Added." };
+}
+
+/** Edit an exercise. Logged sets stay attached to it. */
+export async function updateItemAction(_: ActionState, f: FormData): Promise<ActionState> {
+  await requireCoach();
+  const parsed = await readItemForm(f);
+  if ("error" in parsed) return { error: parsed.error };
+  await db.update(schema.blockItems).set(parsed.values).where(eq(schema.blockItems.id, str(f, "id")));
+  refreshAll();
+  return { ok: "Saved." };
+}
+
+function readBlockForm(f: FormData) {
+  const title = str(f, "title");
+  if (!title) return null;
+  return {
+    title,
+    label: optStr(f, "label"),
+    type: (str(f, "type") || "strength") as schema.WorkoutBlock["type"],
+    format: optStr(f, "format"),
+    timeCapMin: optInt(f, "timeCapMin"),
+    scoreType: (str(f, "scoreType") || "none") as schema.WorkoutBlock["scoreType"],
+    notes: optStr(f, "notes"),
+  };
+}
+
+export async function updateBlockAction(_: ActionState, f: FormData): Promise<ActionState> {
+  await requireCoach();
+  const values = readBlockForm(f);
+  if (!values) return { error: "Block title is required." };
+  await db.update(schema.workoutBlocks).set(values).where(eq(schema.workoutBlocks.id, str(f, "id")));
+  refreshAll();
+  return { ok: "Saved." };
+}
+
+export async function updateWorkoutAction(_: ActionState, f: FormData): Promise<ActionState> {
+  await requireCoach();
+  const id = str(f, "id");
+  const day = optInt(f, "day");
+  const title = str(f, "title");
+  if (!day || day < 1 || day > 7 || !title) return { error: "Day (1–7) and title are required." };
+  const workout = await db.query.workouts.findFirst({ where: eq(schema.workouts.id, id) });
+  if (!workout) return { error: "Workout not found." };
+  if (day !== workout.day) {
+    const taken = await db.query.workouts.findFirst({
+      where: and(
+        eq(schema.workouts.programId, workout.programId),
+        eq(schema.workouts.week, workout.week),
+        eq(schema.workouts.day, day),
+      ),
+    });
+    if (taken) return { error: `Day ${day} of week ${workout.week} already has a workout.` };
+  }
+  await db
+    .update(schema.workouts)
+    .set({ day, title, estMinutes: optInt(f, "estMinutes"), notes: optStr(f, "notes") })
+    .where(eq(schema.workouts.id, id));
+  refreshAll();
+  return { ok: "Saved." };
+}
+
+/** Keep A, B, C… labels in order after blocks move or are deleted (custom labels are left alone). */
+async function relabelBlocks(workoutId: string) {
+  const blocks = await db
+    .select()
+    .from(schema.workoutBlocks)
+    .where(eq(schema.workoutBlocks.workoutId, workoutId))
+    .orderBy(asc(schema.workoutBlocks.position));
+  if (!blocks.every((b) => !b.label || /^[A-Z]$/.test(b.label))) return;
+  for (const [i, b] of blocks.entries()) {
+    const label = String.fromCharCode(65 + i);
+    if (b.label !== label || b.position !== i) {
+      await db.update(schema.workoutBlocks).set({ label, position: i }).where(eq(schema.workoutBlocks.id, b.id));
+    }
+  }
+}
+
+/** Move a block or exercise one place up or down (swaps with its neighbour). */
+export async function moveAction(f: FormData) {
+  await requireCoach();
+  const kind = str(f, "kind");
+  const id = str(f, "id");
+  const dir = str(f, "dir") === "up" ? -1 : 1;
+  if (kind === "block") {
+    const block = await db.query.workoutBlocks.findFirst({ where: eq(schema.workoutBlocks.id, id) });
+    if (!block) return;
+    const siblings = await db
+      .select()
+      .from(schema.workoutBlocks)
+      .where(eq(schema.workoutBlocks.workoutId, block.workoutId))
+      .orderBy(asc(schema.workoutBlocks.position));
+    const i = siblings.findIndex((b) => b.id === id);
+    const j = i + dir;
+    if (j < 0 || j >= siblings.length) return;
+    [siblings[i], siblings[j]] = [siblings[j], siblings[i]];
+    await db.transaction(async (tx) => {
+      for (const [pos, b] of siblings.entries()) {
+        await tx.update(schema.workoutBlocks).set({ position: pos }).where(eq(schema.workoutBlocks.id, b.id));
+      }
+    });
+    await relabelBlocks(block.workoutId);
+  } else if (kind === "item") {
+    const item = await db.query.blockItems.findFirst({ where: eq(schema.blockItems.id, id) });
+    if (!item) return;
+    const siblings = await db
+      .select()
+      .from(schema.blockItems)
+      .where(eq(schema.blockItems.blockId, item.blockId))
+      .orderBy(asc(schema.blockItems.position));
+    const i = siblings.findIndex((b) => b.id === id);
+    const j = i + dir;
+    if (j < 0 || j >= siblings.length) return;
+    [siblings[i], siblings[j]] = [siblings[j], siblings[i]];
+    await db.transaction(async (tx) => {
+      for (const [pos, it] of siblings.entries()) {
+        await tx.update(schema.blockItems).set({ position: pos }).where(eq(schema.blockItems.id, it.id));
+      }
+    });
+  }
+  refreshAll();
 }
 
 export async function deleteItemAction(f: FormData) {
