@@ -1,12 +1,7 @@
 import Link from "next/link";
 import { logoutAction } from "@/app/actions/auth";
+import { CoachNav } from "./nav";
 
-const nav = [
-  { href: "/coach", label: "Athletes" },
-  { href: "/coach/programs", label: "Programs" },
-  { href: "/coach/movements", label: "Movements" },
-  { href: "/coach/settings", label: "Claude & API" },
-];
 
 export default function CoachLayout({ children }: LayoutProps<"/coach">) {
   return (
@@ -17,17 +12,7 @@ export default function CoachLayout({ children }: LayoutProps<"/coach">) {
             CARBON<span className="text-brand">.</span>
             <span className="ml-2 text-xs font-medium text-muted">Coach</span>
           </Link>
-          <nav className="-mx-1 flex flex-1 gap-1 overflow-x-auto">
-            {nav.map((n) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                className="whitespace-nowrap rounded-lg px-3 py-1.5 text-sm text-muted hover:bg-surface-2 hover:text-ink"
-              >
-                {n.label}
-              </Link>
-            ))}
-          </nav>
+          <CoachNav />
           <form action={logoutAction}>
             <button className="text-sm text-muted hover:text-ink">Sign out</button>
           </form>

@@ -35,12 +35,30 @@ function Tabs({ path }: { path: string }) {
             <Link
               key={t.href}
               href={t.href}
+              aria-current={active ? "page" : undefined}
               className={cx(
-                "flex flex-col items-center gap-0.5 py-2 text-[11px] md:flex-row md:gap-2 md:rounded-lg md:px-3 md:py-1.5 md:text-sm",
-                active ? "text-brand md:bg-surface-2" : "text-muted hover:text-ink",
+                "relative flex flex-col items-center gap-0.5 py-2 text-[11px] transition-colors md:flex-row md:gap-2 md:rounded-lg md:px-3 md:py-1.5 md:text-sm",
+                active
+                  ? "font-semibold text-brand md:bg-brand/15"
+                  : "text-muted hover:text-ink md:hover:bg-surface-2",
               )}
             >
-              <span className="text-base md:hidden">{t.icon}</span>
+              {/* Phone: red bar on top of the active tab */}
+              <span
+                aria-hidden
+                className={cx(
+                  "absolute inset-x-5 top-0 h-0.5 rounded-full md:hidden",
+                  active ? "bg-brand" : "bg-transparent",
+                )}
+              />
+              <span
+                className={cx(
+                  "flex h-7 w-12 items-center justify-center rounded-full text-base md:hidden",
+                  active && "bg-brand/15",
+                )}
+              >
+                {t.icon}
+              </span>
               {t.label}
             </Link>
           );
