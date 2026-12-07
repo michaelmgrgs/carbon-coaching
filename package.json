@@ -16,7 +16,9 @@
     "push-program": "tsx scripts/push-program.ts",
     "set-coach-login": "tsx scripts/set-coach-login.ts",
     "db:migrate:prod": "ENV_FILE=.env.production.local drizzle-kit migrate",
-    "push-program:prod": "ENV_FILE=.env.production.local tsx scripts/push-program.ts"
+    "push-program:prod": "ENV_FILE=.env.production.local tsx scripts/push-program.ts",
+    "export-program": "tsx scripts/export-program.ts",
+    "load-movements": "tsx scripts/load-movements.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
