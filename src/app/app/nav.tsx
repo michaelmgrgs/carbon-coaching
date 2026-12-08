@@ -3,13 +3,14 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { IconBarbell, IconClipboardList, IconTrendingUp, IconUserCircle } from "@tabler/icons-react";
 import { cx } from "@/components/ui";
 
 const tabs = [
-  { href: "/app", label: "Today", icon: "◉" },
-  { href: "/app/plan", label: "Plan", icon: "▦" },
-  { href: "/app/progress", label: "Progress", icon: "▲" },
-  { href: "/app/account", label: "Account", icon: "●" },
+  { href: "/app", label: "Today", icon: IconBarbell },
+  { href: "/app/plan", label: "Plan", icon: IconClipboardList },
+  { href: "/app/progress", label: "Progress", icon: IconTrendingUp },
+  { href: "/app/account", label: "Account", icon: IconUserCircle },
 ];
 
 /** The tab highlight depends on the URL, so it streams in; the plain bar shows first. */
@@ -57,7 +58,7 @@ function Tabs({ path }: { path: string }) {
                   active && "bg-brand/15",
                 )}
               >
-                {t.icon}
+                <t.icon size={22} stroke={1.75} aria-hidden />
               </span>
               {t.label}
             </Link>

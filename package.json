@@ -23,6 +23,7 @@
     "create-api-key": "tsx scripts/create-api-key.ts"
   },
   "dependencies": {
+    "@tabler/icons-react": "^3.56.0",
     "bcryptjs": "^3.0.3",
     "drizzle-orm": "^0.45.4",
     "jose": "^6.3.0",
