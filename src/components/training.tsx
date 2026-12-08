@@ -45,6 +45,8 @@ export function WeekGrid({
                     "h-full rounded-xl border px-3 py-2 text-xs",
                     statusStyle[p.status],
                     isToday && "ring-2 ring-brand",
+                    hrefFor &&
+                      "transition duration-200 ease-out group-hover:-translate-y-1 group-hover:scale-[1.02] group-hover:border-brand group-hover:shadow-lg group-hover:shadow-brand/20 group-focus-visible:-translate-y-1 group-focus-visible:border-brand group-focus-visible:shadow-lg group-focus-visible:shadow-brand/20",
                   )}
                 >
                   <div className="font-medium text-ink">{p.title}</div>
@@ -55,7 +57,7 @@ export function WeekGrid({
                 </div>
               );
               return hrefFor ? (
-                <Link key={p.workoutId} href={hrefFor(p)} className="block">
+                <Link key={p.workoutId} href={hrefFor(p)} className="group block rounded-xl outline-none">
                   {inner}
                 </Link>
               ) : (
