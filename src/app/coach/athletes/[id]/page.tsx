@@ -60,7 +60,11 @@ async function AthleteDetail({ params }: { params: Promise<{ id: string }> }) {
               </span>
             </div>
             <ProgressBar value={progress.percent} />
-            <WeekGrid planned={d.activePlanned} today={d.today} />
+            <WeekGrid
+              planned={d.activePlanned}
+              today={d.today}
+              hrefFor={(p) => `/coach/athletes/${user.id}/workouts/${p.workoutId}`}
+            />
           </Card>
         ) : (
           <Card className="text-sm text-muted">
