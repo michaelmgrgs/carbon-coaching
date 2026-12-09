@@ -346,6 +346,25 @@ async function relabelBlocks(workoutId: string) {
   }
 }
 
+/** Put a workout's blocks in the given order (drag and drop), then re-letter them A, B, C… */
+export async function reorderBlocksAction(workoutId: string, orderedIds: string[]) {
+  await requireCoach();
+  const blocks = await db
+    .select({ id: schema.workoutBlocks.id })
+    .from(schema.workoutBlocks)
+    .where(eq(schema.workoutBlocks.workoutId, workoutId));
+  const ids = new Set(blocks.map((b) => b.id));
+  if (orderedIds.length !== ids.size || !orderedIds.every((id) => ids.has(id))) return { error: "Blocks changed. Reload and try again." };
+  await db.transaction(async (tx) => {
+    for (const [pos, id] of orderedIds.entries()) {
+      await tx.update(schema.workoutBlocks).set({ position: pos }).where(eq(schema.workoutBlocks.id, id));
+    }
+  });
+  await relabelBlocks(workoutId);
+  refreshAll();
+  return { ok: true };
+}
+
 /** Move a block or exercise one place up or down (swaps with its neighbour). */
 export async function moveAction(f: FormData) {
   await requireCoach();

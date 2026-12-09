@@ -23,6 +23,9 @@
     "create-api-key": "tsx scripts/create-api-key.ts"
   },
   "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
     "@tabler/icons-react": "^3.56.0",
     "bcryptjs": "^3.0.3",
     "drizzle-orm": "^0.45.4",

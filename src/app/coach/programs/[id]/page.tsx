@@ -10,6 +10,7 @@ import { getProgramTree } from "@/lib/services/programs";
 import { ActionForm, ConfirmButton } from "@/components/action-form";
 import { Card, DemoLink, Field, Input, PageTitle, Pill, Select, Skeleton, Textarea, cx } from "@/components/ui";
 import { BlockFields, DAY_NAMES, ItemFields, WorkoutFields } from "./fields";
+import { SortableBlocks } from "./sortable-blocks";
 import {
   addBlockAction,
   addItemAction,
@@ -171,11 +172,14 @@ async function Builder({ params }: { params: Promise<{ id: string }> }) {
                   </ActionForm>
                 </EditPanel>
 
-                {w.blocks.map((b, bi) => (
-                  <div key={b.id} className="rounded-xl border border-line bg-bg p-3">
+                <SortableBlocks
+                  workoutId={w.id}
+                  blocks={w.blocks.map((b, bi) => ({
+                    id: b.id,
+                    label: b.label,
+                    content: (
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">
-                        <span className="font-semibold text-brand">{b.label}.</span>{" "}
                         <span className="font-medium">{b.title}</span>
                         <span className="ml-2 text-xs text-muted">
                           {[b.type, b.format, b.timeCapMin && `cap ${b.timeCapMin} min`, b.scoreType !== "none" && `score: ${b.scoreType.replace("_", " + ")}`]
@@ -189,6 +193,9 @@ async function Builder({ params }: { params: Promise<{ id: string }> }) {
                         <ConfirmButton action={deleteBlockAction} fields={{ id: b.id }} label="✕" variant="ghost" confirm={`Delete block "${b.title}" and its exercises?`} />
                       </div>
                     </div>
+                    ),
+                    footer: (
+                    <>
                     <EditPanel label="Edit block">
                       <ActionForm action={updateBlockAction} submitLabel="Save block">
                         <input type="hidden" name="id" value={b.id} />
@@ -226,8 +233,10 @@ async function Builder({ params }: { params: Promise<{ id: string }> }) {
                         <ItemFields />
                       </ActionForm>
                     </details>
-                  </div>
-                ))}
+                    </>
+                    ),
+                  }))}
+                />
 
                 <details>
                   <summary className="cursor-pointer text-sm text-brand">+ Add block</summary>
