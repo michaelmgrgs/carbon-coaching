@@ -71,7 +71,7 @@ export function WorkoutLogger({
 
   function submit() {
     const payload = {
-      rpe: rpe ?? undefined,
+      rpe: rpe!,
       durationMin: num(duration),
       notes: notes || undefined,
       sets: Object.entries(sets).flatMap(([itemId, rows]) =>
@@ -193,7 +193,9 @@ export function WorkoutLogger({
 
       <Card className="space-y-4">
         <div>
-          <div className="mb-2 text-sm font-semibold">How hard was it? (RPE)</div>
+          <div className="mb-2 text-sm font-semibold">
+            How hard was it? (RPE) <span className="text-brand">*</span>
+          </div>
           <div className="grid grid-cols-10 gap-1">
             {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
               <button
@@ -223,7 +225,8 @@ export function WorkoutLogger({
           <Textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="How did it feel? Any pain?" />
         </label>
         {result && !result.ok && <p className="text-sm text-bad">{result.error}</p>}
-        <Button className="w-full" onClick={submit} disabled={pending}>
+        {rpe == null && <p className="text-center text-sm text-muted">Rate the session (1–10) to finish.</p>}
+        <Button className="w-full" onClick={submit} disabled={pending || rpe == null}>
           {pending ? "Saving…" : existing ? "Update workout" : "Complete workout ✓"}
         </Button>
       </Card>

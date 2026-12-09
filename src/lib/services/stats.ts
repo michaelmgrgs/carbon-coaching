@@ -13,6 +13,7 @@ export type PlannedWorkout = {
   title: string;
   date: string;
   trainedOn: string | null;
+  rpe: number | null;
   status: PlannedStatus;
 };
 
@@ -52,14 +53,16 @@ export async function getPlannedWorkouts(athleteIds: string[], today = todayISO(
       athleteId: schema.workoutLogs.athleteId,
       workoutId: schema.workoutLogs.workoutId,
       trainedOn: schema.workoutLogs.trainedOn,
+      rpe: schema.workoutLogs.rpe,
     })
     .from(schema.workoutLogs)
     .where(inArray(schema.workoutLogs.athleteId, athleteIds));
-  const logMap = new Map(logs.map((l) => [`${l.athleteId}:${l.workoutId}`, l.trainedOn]));
+  const logMap = new Map(logs.map((l) => [`${l.athleteId}:${l.workoutId}`, l]));
 
   for (const r of rows) {
     const date = workoutDate(r.startDate, r.week, r.day);
-    const trainedOn = logMap.get(`${r.athleteId}:${r.workoutId}`) ?? null;
+    const log = logMap.get(`${r.athleteId}:${r.workoutId}`);
+    const trainedOn = log?.trainedOn ?? null;
     const list = byAthlete.get(r.athleteId) ?? [];
     list.push({
       workoutId: r.workoutId,
@@ -69,6 +72,7 @@ export async function getPlannedWorkouts(athleteIds: string[], today = todayISO(
       title: r.title,
       date,
       trainedOn,
+      rpe: log?.rpe ?? null,
       status: statusFor(date, trainedOn, today),
     });
     byAthlete.set(r.athleteId, list);

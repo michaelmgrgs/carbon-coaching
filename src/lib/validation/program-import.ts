@@ -80,7 +80,7 @@ export const programImportSchema = z
 export type ProgramImport = z.infer<typeof programImportSchema>;
 
 export const workoutLogSchema = z.object({
-  rpe: z.number().int().min(1).max(10).optional(),
+  rpe: z.number({ error: "Rate how hard the session was (1–10)." }).int().min(1).max(10),
   durationMin: z.number().int().min(1).max(600).optional(),
   notes: z.string().max(2000).optional(),
   trainedOn: z.string().refine(isISODate).optional(),

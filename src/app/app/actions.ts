@@ -13,7 +13,13 @@ export type LogResult =
 export async function logWorkoutAction(workoutId: string, input: unknown): Promise<LogResult> {
   const athlete = await requireAthlete();
   const parsed = workoutLogSchema.safeParse(input);
-  if (!parsed.success) return { ok: false, error: "Some numbers look wrong. Check your entries." };
+  if (!parsed.success)
+    return {
+      ok: false,
+      error: parsed.error.issues.some((i) => i.path[0] === "rpe")
+        ? "Rate how hard the session was (1–10) before finishing."
+        : "Some numbers look wrong. Check your entries.",
+    };
   try {
     const r = await saveWorkoutLog(athlete.id, workoutId, parsed.data);
     await markMilestonesSeen(athlete.id, r.newMilestones.map((m) => m.id));

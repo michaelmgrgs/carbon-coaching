@@ -13,6 +13,11 @@ const statusStyle = {
   pending: "border-line bg-surface-2 text-muted",
 };
 
+/** Green = easy, amber = hard, red = very hard. */
+function rpeStyle(rpe: number) {
+  return rpe >= 9 ? "bg-bad/20 text-bad" : rpe >= 7 ? "bg-warn/20 text-warn" : "bg-ok/20 text-ok";
+}
+
 /** Planned workouts grouped by week, coloured by done / missed / upcoming. */
 export function WeekGrid({
   planned,
@@ -50,10 +55,22 @@ export function WeekGrid({
                   )}
                 >
                   <div className="font-medium text-ink">{p.title}</div>
-                  <div className="mt-0.5 flex justify-between">
+                  <div className="mt-0.5 flex items-center justify-between gap-1">
                     <span>{isToday ? "Today" : formatDay(p.date)}</span>
                     <span>{p.status === "done" ? "✓ Done" : p.status === "missed" ? "Missed" : ""}</span>
                   </div>
+                  {p.status === "done" && (
+                    <div className="mt-1.5 flex items-center gap-1.5">
+                      <span className="text-muted">Rating</span>
+                      {p.rpe != null ? (
+                        <span className={cx("rounded-md px-1.5 py-0.5 font-semibold", rpeStyle(p.rpe))}>
+                          RPE {p.rpe}/10
+                        </span>
+                      ) : (
+                        <span className="text-muted">not rated</span>
+                      )}
+                    </div>
+                  )}
                 </div>
               );
               return hrefFor ? (
