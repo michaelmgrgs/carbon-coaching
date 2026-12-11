@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import {
   DndContext,
   KeyboardSensor,
@@ -21,11 +21,13 @@ export type SortableBlock = { id: string; label: string | null; content: React.R
 
 /** A workout's blocks, reorderable by dragging the grip. Letters follow the order (A, B, C…) unless a block has a custom label. */
 export function SortableBlocks({ workoutId, blocks }: { workoutId: string; blocks: SortableBlock[] }) {
-  const [order, setOrder] = useState(() => blocks.map((b) => b.id));
+  const serverOrder = blocks.map((b) => b.id).join();
+  // A local order only applies until the server's order changes (after a save, add or delete).
+  const [local, setLocal] = useState<{ base: string; order: string[] } | null>(null);
+  const order = local && local.base === serverOrder ? local.order : serverOrder ? serverOrder.split(",") : [];
+  const setOrder = (next: string[]) => setLocal({ base: serverOrder, order: next });
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
-  const serverOrder = blocks.map((b) => b.id).join();
-  useEffect(() => setOrder(serverOrder ? serverOrder.split(",") : []), [serverOrder]);
 
   const byId = new Map(blocks.map((b) => [b.id, b]));
   const autoLetters = blocks.every((b) => !b.label || /^[A-Z]$/.test(b.label));

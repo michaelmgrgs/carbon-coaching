@@ -39,6 +39,10 @@ input[type="number"] {
   -moz-appearance: textfield;
 }
 
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
 .pb-safe {
   padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem);
 }

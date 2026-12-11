@@ -54,7 +54,6 @@ async function Programs({ searchParams }: { searchParams: Promise<Record<string,
                 <div className="font-semibold">{p.title}</div>
                 <div className="text-xs text-muted">
                   {athlete.name} · starts {formatDay(p.startDate)} · {p.weeks} weeks
-                  {p.source !== "manual" && " · from Claude"}
                 </div>
               </div>
               <Pill tone={tone[p.status]}>{p.status}</Pill>

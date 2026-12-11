@@ -71,7 +71,6 @@ async function Builder({ params }: { params: Promise<{ id: string }> }) {
             <Pill tone={program.status === "active" ? "ok" : program.status === "draft" ? "warn" : "neutral"}>
               {program.status}
             </Pill>
-            {program.source !== "manual" && <Pill tone="brand">from Claude</Pill>}
           </span>
         }
         action={
