@@ -4,6 +4,8 @@ import { useState, useTransition } from "react";
 import Link from "next/link";
 import { Button, Card, DemoLink, Input, Textarea, cx } from "@/components/ui";
 import { SCORE_HINTS } from "@/lib/format";
+import { BlockThread } from "@/components/block-thread";
+import type { ThreadMessage } from "@/lib/services/comments";
 import { logWorkoutAction, type LogResult } from "../../actions";
 
 type SetRow = { weight: string; reps: string };
@@ -17,6 +19,7 @@ export type LoggerBlock = {
   notes: string | null;
   scoreType: string;
   score: { score: string; scaled: boolean } | null;
+  thread: ThreadMessage[];
   items: {
     id: string;
     name: string;
@@ -39,9 +42,11 @@ export function WorkoutLogger({
   workoutId,
   blocks,
   existing,
+  videoEnabled,
 }: {
   workoutId: string;
   blocks: LoggerBlock[];
+  videoEnabled: boolean;
   existing: { rpe: number | null; durationMin: number | null; notes: string | null } | null;
 }) {
   const [sets, setSets] = useState<Record<string, SetRow[]>>(() => {
@@ -188,6 +193,8 @@ export function WorkoutLogger({
               </label>
             </div>
           )}
+
+          <BlockThread blockId={b.id} messages={b.thread} videoEnabled={videoEnabled} viewer="athlete" />
         </Card>
       ))}
 

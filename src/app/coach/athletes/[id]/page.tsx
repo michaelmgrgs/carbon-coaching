@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireCoach } from "@/lib/auth";
 import { getAthleteDetail } from "@/lib/services/athletes";
+import { getCommentCounts } from "@/lib/services/comments";
 import { formatDay } from "@/lib/dates";
 import { ActionForm, ConfirmButton } from "@/components/action-form";
 import { BadgeGrid, BestLifts, RecentLogs, WeekGrid } from "@/components/training";
@@ -24,6 +25,7 @@ async function AthleteDetail({ params }: { params: Promise<{ id: string }> }) {
   const d = await getAthleteDetail(id);
   if (!d) notFound();
   const { user, profile, stats, progress, active } = d;
+  const comments = await getCommentCounts(d.activePlanned.map((w) => w.workoutId), "coach");
 
   return (
     <div className="space-y-6">
@@ -64,6 +66,7 @@ async function AthleteDetail({ params }: { params: Promise<{ id: string }> }) {
               planned={d.activePlanned}
               today={d.today}
               hrefFor={(p) => `/coach/athletes/${user.id}/workouts/${p.workoutId}`}
+              comments={comments}
             />
           </Card>
         ) : (

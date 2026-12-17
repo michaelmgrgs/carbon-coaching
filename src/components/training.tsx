@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IconMessageCircle } from "@tabler/icons-react";
 import { formatDay } from "@/lib/dates";
 import { kg } from "@/lib/format";
 import { MILESTONES } from "@/lib/services/milestones";
@@ -23,10 +24,13 @@ export function WeekGrid({
   planned,
   today,
   hrefFor,
+  comments,
 }: {
   planned: PlannedWorkout[];
   today: string;
   hrefFor?: (p: PlannedWorkout) => string;
+  /** Per workout id: message count and how many are unread by the viewer. */
+  comments?: Map<string, { total: number; unread: number }>;
 }) {
   if (planned.length === 0) return <Empty>No workouts in this plan yet.</Empty>;
   const weeks = new Map<number, PlannedWorkout[]>();
@@ -44,6 +48,7 @@ export function WeekGrid({
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {list.map((p) => {
               const isToday = p.date === today;
+              const c = comments?.get(p.workoutId);
               const inner = (
                 <div
                   className={cx(
@@ -54,7 +59,21 @@ export function WeekGrid({
                       "transition duration-200 ease-out group-hover:-translate-y-1 group-hover:scale-[1.02] group-hover:border-brand group-hover:shadow-lg group-hover:shadow-brand/20 group-focus-visible:-translate-y-1 group-focus-visible:border-brand group-focus-visible:shadow-lg group-focus-visible:shadow-brand/20",
                   )}
                 >
-                  <div className="font-medium text-ink">{p.title}</div>
+                  <div className="flex items-start justify-between gap-1">
+                    <div className="font-medium text-ink">{p.title}</div>
+                    {c && c.total > 0 && (
+                      <span
+                        className={cx(
+                          "flex shrink-0 items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11px] font-semibold",
+                          c.unread > 0 ? "bg-brand text-white" : "bg-surface-2 text-muted",
+                        )}
+                        title={c.unread > 0 ? `${c.unread} new comment${c.unread > 1 ? "s" : ""}` : `${c.total} comments`}
+                      >
+                        <IconMessageCircle size={12} />
+                        {c.unread > 0 ? `${c.unread} new` : c.total}
+                      </span>
+                    )}
+                  </div>
                   <div className="mt-0.5 flex items-center justify-between gap-1">
                     <span>{isToday ? "Today" : formatDay(p.date)}</span>
                     <span>{p.status === "done" ? "✓ Done" : p.status === "missed" ? "Missed" : ""}</span>

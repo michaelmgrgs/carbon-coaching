@@ -5,6 +5,8 @@ import { requireAthlete } from "@/lib/auth";
 import { formatDay } from "@/lib/dates";
 import { formatPrescription } from "@/lib/format";
 import { getAthleteWorkout } from "@/lib/services/programs";
+import { getWorkoutThreads, markWorkoutThreadsRead } from "@/lib/services/comments";
+import { videoUploadsEnabled } from "@/lib/storage";
 import { Skeleton } from "@/components/ui";
 import { WorkoutLogger, type LoggerBlock } from "./logger";
 
@@ -23,6 +25,7 @@ async function Workout({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const d = await getAthleteWorkout(me.id, id);
   if (!d) notFound();
+  const [threads] = await Promise.all([getWorkoutThreads(d.workout.id, me), markWorkoutThreadsRead(d.workout.id, me)]);
 
   const blocks: LoggerBlock[] = d.blocks.map((b) => ({
     id: b.id,
@@ -33,6 +36,7 @@ async function Workout({ params }: { params: Promise<{ id: string }> }) {
     notes: b.notes,
     scoreType: b.scoreType,
     score: d.scores.find((s) => s.blockId === b.id) ?? null,
+    thread: threads.get(b.id) ?? [],
     items: b.items.map((it) => {
       const logged = d.sets.filter((s) => s.blockItemId === it.id).sort((a, z) => a.setNumber - z.setNumber);
       const last = d.lastTime.get(it.movementId);
@@ -68,6 +72,7 @@ async function Workout({ params }: { params: Promise<{ id: string }> }) {
       <WorkoutLogger
         workoutId={d.workout.id}
         blocks={blocks}
+        videoEnabled={videoUploadsEnabled}
         existing={d.log ? { rpe: d.log.rpe, durationMin: d.log.durationMin, notes: d.log.notes } : null}
       />
     </div>

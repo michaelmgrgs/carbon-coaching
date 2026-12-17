@@ -4,6 +4,7 @@ import { requireAthlete } from "@/lib/auth";
 import { todayISO, formatDay } from "@/lib/dates";
 import { getVisiblePrograms } from "@/lib/services/programs";
 import { getPlannedWorkouts } from "@/lib/services/stats";
+import { getCommentCounts } from "@/lib/services/comments";
 import { WeekGrid } from "@/components/training";
 import { Card, Empty, PageTitle, Pill, Skeleton } from "@/components/ui";
 
@@ -23,6 +24,7 @@ async function Plan() {
   const programs = await getVisiblePrograms(me.id);
   if (programs.length === 0) return <Empty>No plan yet — your coach is on it.</Empty>;
   const planned = (await getPlannedWorkouts([me.id], today)).get(me.id) ?? [];
+  const comments = await getCommentCounts(planned.map((w) => w.workoutId), "athlete");
   return (
     <div className="space-y-8">
       {programs.map((p) => (
@@ -41,6 +43,7 @@ async function Plan() {
             planned={planned.filter((w) => w.programId === p.id)}
             today={today}
             hrefFor={(w) => `/app/workout/${w.workoutId}`}
+            comments={comments}
           />
         </section>
       ))}

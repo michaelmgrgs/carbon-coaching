@@ -4,6 +4,9 @@ import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { requireCoach } from "@/lib/auth";
+import { BlockThread } from "@/components/block-thread";
+import { getWorkoutThreads, markWorkoutThreadsRead } from "@/lib/services/comments";
+import { videoUploadsEnabled } from "@/lib/storage";
 import { formatDay, todayISO } from "@/lib/dates";
 import { formatPrescription, kg } from "@/lib/format";
 import { getAthleteWorkout } from "@/lib/services/programs";
@@ -20,13 +23,14 @@ export default function CoachWorkoutPage({ params }: PageProps<"/coach/athletes/
 }
 
 async function CoachWorkout({ params }: { params: Promise<{ id: string; workoutId: string }> }) {
-  await requireCoach();
+  const coach = await requireCoach();
   const { id, workoutId } = await params;
   const [athlete, d] = await Promise.all([
     db.query.users.findFirst({ where: eq(schema.users.id, id) }),
     getAthleteWorkout(id, workoutId),
   ]);
   if (!athlete || !d) notFound();
+  const [threads] = await Promise.all([getWorkoutThreads(d.workout.id, coach), markWorkoutThreadsRead(d.workout.id, coach)]);
 
   const today = todayISO();
   const status = statusFor(d.workout.date, d.log?.trainedOn ?? null, today);
@@ -131,6 +135,7 @@ async function CoachWorkout({ params }: { params: Promise<{ id: string; workoutI
                 {score.scaled && <span className="text-muted"> (scaled)</span>}
               </div>
             )}
+            <BlockThread blockId={b.id} messages={threads.get(b.id) ?? []} videoEnabled={videoUploadsEnabled} viewer="coach" />
           </Card>
         );
       })}

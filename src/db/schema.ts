@@ -281,7 +281,33 @@ export const athleteMilestones = pgTable(
   (t) => [uniqueIndex("milestones_unique").on(t.athleteId, t.code, t.scope)],
 );
 
+/** Comment thread under one block of one athlete's workout: athlete and coach messages, optional form video. */
+export const blockComments = pgTable(
+  "block_comments",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    blockId: uuid("block_id")
+      .notNull()
+      .references(() => workoutBlocks.id, { onDelete: "cascade" }),
+    /** Denormalised for quick per-workout queries (unread badges). */
+    workoutId: uuid("workout_id")
+      .notNull()
+      .references(() => workouts.id, { onDelete: "cascade" }),
+    authorId: uuid("author_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    body: text("body"),
+    /** Object key in the form-video bucket. */
+    videoKey: text("video_key"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    /** Set when the other side (coach or athlete) has opened the session. */
+    readAt: timestamp("read_at", { withTimezone: true }),
+  },
+  (t) => [index("comments_block_idx").on(t.blockId), index("comments_workout_idx").on(t.workoutId)],
+);
+
 export type User = typeof users.$inferSelect;
+export type BlockComment = typeof blockComments.$inferSelect;
 export type Program = typeof programs.$inferSelect;
 export type Workout = typeof workouts.$inferSelect;
 export type WorkoutBlock = typeof workoutBlocks.$inferSelect;
