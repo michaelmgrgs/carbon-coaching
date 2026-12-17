@@ -11,6 +11,7 @@ export type ThreadMessage = {
   mine: boolean;
   body: string | null;
   videoUrl: string | null;
+  videoExpired: boolean;
   at: string;
 };
 
@@ -70,6 +71,7 @@ export async function getWorkoutThreads(workoutId: string, viewer: User) {
       mine: c.authorId === viewer.id,
       body: c.body,
       videoUrl,
+      videoExpired: c.videoExpired,
       at: fmt.format(c.createdAt),
     });
     threads.set(c.blockId, list);

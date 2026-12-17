@@ -1,4 +1,11 @@
-import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import {
+  DeleteObjectCommand,
+  DeleteObjectsCommand,
+  GetObjectCommand,
+  ListObjectsV2Command,
+  PutObjectCommand,
+  S3Client,
+} from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 /**
@@ -16,6 +23,8 @@ const env = {
 
 export const videoUploadsEnabled = Object.values(env).every(Boolean);
 export const MAX_VIDEO_BYTES = 200 * 1024 * 1024;
+/** Form videos are deleted this many days after upload (keeps the free storage plan free). */
+export const VIDEO_RETENTION_DAYS = 30;
 
 let client: S3Client | null = null;
 function s3() {
@@ -44,4 +53,24 @@ export function presignVideoView(key: string) {
 export async function deleteVideo(key: string) {
   if (!videoUploadsEnabled) return;
   await s3().send(new DeleteObjectCommand({ Bucket: env.bucket, Key: key }));
+}
+
+/** Delete every object older than the cutoff. Returns the deleted keys. */
+export async function deleteVideosOlderThan(cutoff: Date) {
+  const old: string[] = [];
+  let token: string | undefined;
+  do {
+    const page = await s3().send(new ListObjectsV2Command({ Bucket: env.bucket, ContinuationToken: token }));
+    for (const o of page.Contents ?? []) if (o.Key && o.LastModified && o.LastModified < cutoff) old.push(o.Key);
+    token = page.NextContinuationToken;
+  } while (token);
+  for (let i = 0; i < old.length; i += 1000) {
+    await s3().send(
+      new DeleteObjectsCommand({
+        Bucket: env.bucket,
+        Delete: { Objects: old.slice(i, i + 1000).map((Key) => ({ Key })), Quiet: true },
+      }),
+    );
+  }
+  return old;
 }

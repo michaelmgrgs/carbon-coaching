@@ -1,0 +1,1 @@
+ALTER TABLE "block_comments" ADD COLUMN "video_expired" boolean DEFAULT false NOT NULL;

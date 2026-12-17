@@ -121,6 +121,11 @@ export function BlockThread({
                 {m.videoUrl && (
                   <video src={m.videoUrl} controls playsInline preload="metadata" className="max-h-80 w-full rounded-lg bg-black" />
                 )}
+                {m.videoExpired && (
+                  <p className="flex items-center gap-1 text-xs italic text-muted">
+                    <IconVideo size={13} /> Form video removed after 30 days
+                  </p>
+                )}
                 {m.body && <p className="whitespace-pre-line">{m.body}</p>}
               </div>
             </li>
@@ -156,6 +161,9 @@ export function BlockThread({
           </div>
         )}
         {error && <p className="text-xs text-bad">{error}</p>}
+        {videoEnabled && file && progress == null && (
+          <p className="text-[11px] text-muted">Videos are kept for 30 days, then deleted. Comments stay.</p>
+        )}
         <div className="flex items-center gap-2">
           {videoEnabled && (
             <>

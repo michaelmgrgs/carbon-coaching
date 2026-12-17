@@ -299,6 +299,8 @@ export const blockComments = pgTable(
     body: text("body"),
     /** Object key in the form-video bucket. */
     videoKey: text("video_key"),
+    /** The video was deleted by the 30-day cleanup. */
+    videoExpired: boolean("video_expired").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     /** Set when the other side (coach or athlete) has opened the session. */
     readAt: timestamp("read_at", { withTimezone: true }),
